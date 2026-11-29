@@ -1,7 +1,7 @@
 import { normalizeMockSection } from "./scoring.js";
 
 export const MOCK_SECTION_OPTIONS = [
-  ["full", "完整模考（聽力→閱讀）"],
+  ["full", "整套（聽力→閱讀）"],
   ["reading", "只考閱讀"],
   ["listening", "只考聽力"]
 ];

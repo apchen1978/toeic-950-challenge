@@ -62,7 +62,7 @@ test("the pause screen offers the review and official peek confirm", () => {
   assert.match(app, /看目前錯題/);
   assert.match(app, /看錯題後，這次會改記為練習成績，不計入五力估分與最佳成績。/);
   assert.match(app, /確定看錯題/);
-  assert.match(app, /回到考試/);
+  assert.match(app, /回到練習/);
   assert.match(app, /加入錯題複習/);
   assert.match(app, /answerLocked\(session, q\.id\)/);
 });

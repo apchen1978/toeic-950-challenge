@@ -1,9 +1,9 @@
 {
   "meta": {
     "version": 10,
-    "title": "TOEIC 955 → Higher — Listening & Reading",
+    "title": "Well Said — Business English: Listening & Reading",
     "durationMin": 30,
-    "disclaimer": "本 App 題目為依多益題型自行編寫的模擬題，並非 ETS 官方試題。 All questions are original simulations of TOEIC question types, not ETS official items.",
+    "disclaimer": "本站題目皆為原創的英語練習，僅供個人學習使用。 All questions are original and made for personal English practice.",
     "sets": [
       {
         "id": "original",
@@ -34,7 +34,7 @@
       },
       {
         "id": "quick-40",
-        "label": "快速模考 · 聽力20＋閱讀20（24分鐘）",
+        "label": "快速整套 · 聽力20＋閱讀20（24分鐘）",
         "groupIds": [
           "g-photo-01",
           "g-l01",
@@ -66,7 +66,7 @@
       },
       {
         "id": "quick-60",
-        "label": "快速模考 · 聽力30＋閱讀30（36分鐘）",
+        "label": "快速整套 · 聽力30＋閱讀30（36分鐘）",
         "groupIds": [
           "g-photo-01",
           "g-photo-04",
@@ -1377,7 +1377,7 @@
       },
       {
         "id": "mini-eve",
-        "label": "考前一天 Ultimate · 聽力 40＋閱讀 52（約 55 分鐘）",
+        "label": "精選整套 · 聽力 40＋閱讀 52（約 55 分鐘）",
         "groupIds": [
           "cov-p1-05",
           "g-photo-12",

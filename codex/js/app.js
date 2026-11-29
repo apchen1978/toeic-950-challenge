@@ -31,6 +31,8 @@ import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } 
 const EXAM_DATE = "2026-11-29";
 const MAX_PLAYS = 2;
 const LETTERS = ["A", "B", "C", "D"];
+// 考試已經結束：備考相關的畫面（考前流程、備考排程、技巧）先收起來，程式還在，把這個旗標改成 true 就會回來。
+const EXAM_PREP_UI = false;
 const STORAGE_PREFIX = location.pathname.includes('/codex/') ? 'toeic950.codex' : 'toeic950';
 const KEY_SESSION = `${STORAGE_PREFIX}.session.v1`;
 const KEY_HISTORY = `${STORAGE_PREFIX}.history.v1`;
@@ -117,7 +119,7 @@ function planTaskHtml(task, done) {
 function planCardInner() {
   const today = toISO();
   const left = daysBetween(today, EXAM_DATE);
-  const head = `<p class="section-kicker">STUDY PLAN</p><h2 id="plan-title">每日備考排程</h2>`;
+  const head = `<p class="section-kicker">STUDY PLAN</p><h2 id="plan-title">每日排程</h2>`;
   if (left < 0) return head + `<p class="muted">考試日已過，辛苦了。</p>`;
   const plan = dayPlan(left, { weakSkill: planWeak });
   const doneKeys = new Set((store.get(KEY_PLAN_DONE, {}) ?? {})[today] ?? []);
@@ -475,7 +477,7 @@ function todayStrip(wrongDue, history) {
     <div class="today-start">${go("part5-fast-15", "Part 5 加速 15 題（字彙＋文法）", true)}<button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button>${go("part6-8", "Part 6 專練 8 題")}<button type="button" class="btn" data-action="speed-start">快速反應 10 題</button>${go("part7-12", "Part 7 專練 12 題")}${go("mini-listen-15", "聽力快練 15 題")}</div></section>`;
 }
 
-const HOME_NAV = [["nav-ult", "精選"], ["nav-preexam", "考前"], ["nav-review", "複習"], ["nav-more", "更多練習"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "模考"]];
+const HOME_NAV = [["nav-ult", "今日精選"], ["nav-review", "複習"], ["nav-more", "更多練習"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
 const HOME_NAV_EXTRA = new Set(["nav-grammar", "nav-practice"]);
 
 // 考前重點模式：收起文法、聽力小課程與分項練習。沒設定過時，考前 14 天內自動開啟；手動切換後以使用者的選擇為準。
@@ -486,7 +488,7 @@ function homeFocus() {
   return days !== null && days >= 0 && days <= 14;
 }
 function focusBar(focus) {
-  return `<div class="focus-bar"><p class="muted">${focus ? '<b>考前重點模式</b><span class="focus-detail">：已收起單字、文法、聽力小課程與分項練習。</span>' : "目前顯示全部內容。"}</p><button type="button" class="btn small" data-action="toggle-focus" aria-pressed="${focus}">${focus ? "顯示全部" : "只看考前重點"}</button></div>`;
+  return `<div class="focus-bar"><p class="muted">${focus ? '<b>重點模式</b><span class="focus-detail">：已收起單字、文法、聽力小課程與分項練習。</span>' : "目前顯示全部內容。"}</p><button type="button" class="btn small" data-action="toggle-focus" aria-pressed="${focus}">${focus ? "顯示全部" : "只看考前重點"}</button></div>`;
 }
 
 function examDaysLeft() {
@@ -576,9 +578,9 @@ function grammarSection() {
   const progress = grammarProgress();
   const right = grammarRightTotal(progress);
   return `<section class="card grammar-card home-extra" id="nav-grammar" aria-labelledby="grammar-title">
-      <p class="vocabulary-eyebrow">TOEIC GRAMMAR</p>
-      <h2 id="grammar-title">多益常考文法</h2>
-      <p class="muted">Part 5、Part 6 最常出現的 ${GRAMMAR.length} 個文法考點：祈使句、建議要求後接原形、過去分詞、詞性、代名詞、時態、主被動等。每個主題有規則、陷阱、例句和小練習（共 ${quizCount} 題）。內容由本站整理與自寫，不是 ETS 官方題目。</p>
+      <p class="vocabulary-eyebrow">GRAMMAR</p>
+      <h2 id="grammar-title">常考文法</h2>
+      <p class="muted">Part 5、Part 6 最常出現的 ${GRAMMAR.length} 個文法考點：祈使句、建議要求後接原形、過去分詞、詞性、代名詞、時態、主被動等。每個主題有規則、陷阱、例句和小練習（共 ${quizCount} 題）。內容由本站整理與自寫。</p>
       <p>已答對 <b data-grammar-total>${right}</b> / ${quizCount} 題</p>
       <progress aria-label="文法練習進度" data-grammar-bar value="${right}" max="${quizCount}"></progress>
       <div class="vocab-actions"><button type="button" class="btn primary" data-action="grammar-drill">練 5 題文法</button></div>
@@ -596,6 +598,40 @@ function grammarSection() {
 }
 
 // Section shortcuts: sticky bar on wide screens, bottom tab bar on phones. Text only, no icons.
+function examInfoFolds() {
+  return `
+    <details class="card fold"><summary><h2>官方樣題與練習方式</h2><span class="fold-hint">官方公開樣題連結</span></summary><p>先做一套練習，再從錯題解析找失分原因；閱讀可獨立練習。可選四套 200 題分段計時練習，或使用短題組；照片題目前有 ${photoCount} 題試做。</p><p><a href="https://www.ets.org/pdfs/toeic/toeic-listening-reading-sample-test.pdf" target="_blank" rel="noopener">ETS 官方公開樣題 PDF（含解答與聽力稿）</a> · <a href="https://toeic.com.tw/toeic/listening-reading/about/content/" target="_blank" rel="noopener">台灣官方題型與時間</a></p><p class="muted">官方內容於來源頁開啟；本機題庫與官方樣題分開。正式閱讀為 100 題、75 分鐘。</p></details>
+    <details class="card fold"><summary><h2>正式考試與素材庫</h2><span class="fold-hint">正式題數、時間與官方範例</span></summary><p>正式 Listening 100 題／約 45 分鐘；Reading 100 題／75 分鐘。實際作答約 2 小時，連基本資料及問卷約 2.5 小時。</p><details><summary>查看正式題數分配</summary><p>Part 1 照片 6 題 · Part 2 應答 25 題 · Part 3 對話 39 題 · Part 4 獨白 30 題。</p><p>Part 5 句子填空 30 題 · Part 6 段落填空 16 題 · Part 7 單篇 29 題、多篇 25 題。</p></details><p>台灣官方範例（在來源頁練習與核對答案）：</p><ul><li><a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample03.html" target="_blank" rel="noopener">Part 3 聽力對話</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample04.html" target="_blank" rel="noopener">Part 4 聽力獨白</a></li><li><a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample05.html" target="_blank" rel="noopener">Part 5 句子填空</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample06.html" target="_blank" rel="noopener">Part 6 段落填空</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample07_03.html" target="_blank" rel="noopener">Part 7 多篇閱讀</a></li></ul><p class="muted">新增挑戰 03：聽力 20 題＋閱讀 20 題；也可只選閱讀 03。做完可以依錯題與弱項，決定下一回要練聽力、閱讀或照片題。</p></details>
+  `;
+}
+function examPrepBlocks() {
+  return `
+    <p class="quiet-link"><button type="button" class="linkish" data-action="tips">考前技巧</button></p>
+
+    <details class="card tips-card">
+      <summary><span>答題技巧 · Tips</span><small>聽力、閱讀與考前複習</small></summary>
+      <p class="muted">整理自近年考生心得；先用練習測試哪些方法適合自己。</p>
+      ${typeModeControlHtml()}
+      <h3>聽力 Listening</h3>
+      <ul>
+        <li><b>照片題：</b>先看人物動作、物品位置，再聽完整句子；留意主詞和動作是否都符合照片。</li>
+        <li><b>應答題：</b>抓住開頭是在問時間、地點、人物還是原因；間接回答也可能正確。不要只因選項出現相同單字就選或排除。</li>
+        <li><b>對話與短講：</b>有時間時先看題目及圖表，聽時留意時間變更、轉折和最後決定；錯過一題就先跟上下一題。</li>
+      </ul>
+      <h3>閱讀 Reading</h3>
+      <ul>
+        <li><b>掌握時間：</b>練習時記下 Part 5、6 完成時間，保留足夠時間處理 Part 7；每次依正確率調整，不必套用固定配速。</li>
+        <li><b>多篇閱讀：</b>先確認每份文件的日期、人物與目的，再交叉核對數字、限制條件和後續更新。</li>
+        <li><b>卡題時：</b>先選較有把握的答案並記住題號；若還有時間，在同一測驗區內回頭檢查。</li>
+      </ul>
+      <h3>練完怎麼複習</h3>
+      <p>聽力錯題先重聽，再對照逐字稿，分辨是沒聽清、字彙不熟還是誤解；閱讀錯題回原文找證據，再看解析。把重複錯誤留在錯題清單。</p>
+      <p class="notice"><b>正式考試規則：</b>聽力和閱讀各有規定作答時間；不能在其中一區作答或修改另一區的答案。</p>
+      <p class="tips-sources">參考：<a href="https://www.dcard.tw/f/english_tests/p/261823171" target="_blank" rel="noopener">Dcard 945 備考心得（2025）</a> · <a href="https://www.ptt.cc/bbs/TOEIC/M.1746338764.A.880.html" target="_blank" rel="noopener">PTT 990 考生心得（2025）</a> · <a href="https://www.toeic.com.tw/quick-links/faq/toeic-listening-reading/test-regulations/skip-section-prohibited" target="_blank" rel="noopener">台灣多益官方作答規定</a></p>
+    </details>
+  `;
+}
+
 function homeNav(reviewCount, focus = false) {
   return `<nav class="home-nav" aria-label="首頁快速跳轉">${HOME_NAV.filter(([id]) => !(focus && HOME_NAV_EXTRA.has(id))).map(([id, label], i) => `<button type="button" class="home-nav-item${i === 0 ? " is-active" : ""}" data-action="home-jump" data-target="${id}">${label}${id === "nav-review" && reviewCount ? `<span class="home-nav-count" aria-label="${reviewCount} 項待複習">${reviewCount > 99 ? "99+" : reviewCount}</span>` : ""}</button>`).join("")}</nav>`;
 }
@@ -702,28 +738,27 @@ function renderHome() {
   app.classList.toggle("home-focus", focus);
   app.innerHTML = `
     <header class="home-header">
-      <p class="home-eyebrow">LISTENING &amp; READING <span aria-hidden="true">/</span> PRACTICE</p>
-      <h1>TOEIC 950+<br><span>Challenge</span></h1>
-      <p class="home-intro">上次 955，這次挑戰更高。<span class="home-intro-more">專注聽力與閱讀的推論、細節與交叉比對。</span></p>
-      <p class="home-collab"><b>Paul × AI</b> 一起備考</p>
+      <p class="home-eyebrow">BUSINESS ENGLISH <span aria-hidden="true">/</span> LISTENING &amp; READING</p>
+      <h1>Well Said<br><span>Biz English</span></h1>
+      <p class="home-intro">跟 Paul 一起練商務英文：四種口音的聽力，加上商務文章閱讀。<span class="home-intro-more">每天一點點：聽懂、讀懂，再說得漂亮。</span></p>
+      <p class="home-collab"><b>Paul × AI</b> 一起學</p>
     </header>
     ${homeNav(dueQuestions.length, focus)}
     ${focusBar(focus)}
     ${session ? resumeCard() : ''}
     <section class="card eve-card ult-card" id="nav-ult" aria-labelledby="ult-title">
-      <p class="section-kicker">ULTIMATE PICK · 終極精選</p>
-      <h2 id="ult-title">終極精選 ${ultimateMinutes()} 分鐘：Part 1–7，中英對照</h2>
-      <p class="muted">每個 Part 都有 Tips、重要方向，和最值得看的題目；英文在上、中文在下，選一個答案立刻看到對錯與解析。不計分、不計時，累了就停。</p>
-      <button class="btn primary" data-action="ultimate">開始終極精選（約 ${ultimateMinutes()} 分鐘）</button>
-      <p class="muted" style="margin-top:12px">考前一天以休息為主：證件、2B 鉛筆、橡皮擦、手錶先備好，提早躺平。實際規定以考試通知為準。</p>
+      <p class="section-kicker">DAILY PICK · 今日精選</p>
+      <h2 id="ult-title">今日精選 ${ultimateMinutes()} 分鐘：聽、讀、中英對照</h2>
+      <p class="muted">美、英、加、澳四種口音的聽力，加上商務郵件、公告與文章的閱讀，各挑最值得看的內容；英文在上、中文在下，選一個答案立刻看到對錯與解析。不計分、不計時，累了就停。</p>
+      <button class="btn primary" data-action="ultimate">開始今日精選（約 ${ultimateMinutes()} 分鐘）</button>
     </section>
 
 
-    ${preExamCard()}
+    ${EXAM_PREP_UI ? preExamCard() : ""}
 
     ${todayStrip(dueQuestions.length, history)}
 
-    <section class="card plan-card" id="plan-card" aria-labelledby="plan-title">${planCardInner()}</section>
+    ${EXAM_PREP_UI ? `<section class="card plan-card" id="plan-card" aria-labelledby="plan-title">${planCardInner()}</section>` : ""}
 
     ${last ? `<section class="card"><h2>最近成績</h2>
       <div class="grid">
@@ -749,29 +784,7 @@ function renderHome() {
       ${wrongReasonSummary()}
     </section>
 
-    <p class="quiet-link"><button type="button" class="linkish" data-action="tips">考前技巧</button></p>
-
-    <details class="card tips-card">
-      <summary><span>答題技巧 · Tips</span><small>聽力、閱讀與考前複習</small></summary>
-      <p class="muted">整理自近年考生心得；先用練習測試哪些方法適合自己。</p>
-      ${typeModeControlHtml()}
-      <h3>聽力 Listening</h3>
-      <ul>
-        <li><b>照片題：</b>先看人物動作、物品位置，再聽完整句子；留意主詞和動作是否都符合照片。</li>
-        <li><b>應答題：</b>抓住開頭是在問時間、地點、人物還是原因；間接回答也可能正確。不要只因選項出現相同單字就選或排除。</li>
-        <li><b>對話與短講：</b>有時間時先看題目及圖表，聽時留意時間變更、轉折和最後決定；錯過一題就先跟上下一題。</li>
-      </ul>
-      <h3>閱讀 Reading</h3>
-      <ul>
-        <li><b>掌握時間：</b>練習時記下 Part 5、6 完成時間，保留足夠時間處理 Part 7；每次依正確率調整，不必套用固定配速。</li>
-        <li><b>多篇閱讀：</b>先確認每份文件的日期、人物與目的，再交叉核對數字、限制條件和後續更新。</li>
-        <li><b>卡題時：</b>先選較有把握的答案並記住題號；若還有時間，在同一測驗區內回頭檢查。</li>
-      </ul>
-      <h3>練完怎麼複習</h3>
-      <p>聽力錯題先重聽，再對照逐字稿，分辨是沒聽清、字彙不熟還是誤解；閱讀錯題回原文找證據，再看解析。把重複錯誤留在錯題清單。</p>
-      <p class="notice"><b>正式考試規則：</b>聽力和閱讀各有規定作答時間；不能在其中一區作答或修改另一區的答案。</p>
-      <p class="tips-sources">參考：<a href="https://www.dcard.tw/f/english_tests/p/261823171" target="_blank" rel="noopener">Dcard 945 備考心得（2025）</a> · <a href="https://www.ptt.cc/bbs/TOEIC/M.1746338764.A.880.html" target="_blank" rel="noopener">PTT 990 考生心得（2025）</a> · <a href="https://www.toeic.com.tw/quick-links/faq/toeic-listening-reading/test-regulations/skip-section-prohibited" target="_blank" rel="noopener">台灣多益官方作答規定</a></p>
-    </details>
+    ${EXAM_PREP_UI ? examPrepBlocks() : ""}
 
 
     <details class="card fold more-details" id="nav-more">
@@ -786,7 +799,7 @@ function renderHome() {
           <h3 id="mini-core-title">聽力濃縮 40 題（做兩次）</h3>
           <p class="mini-measure"><strong>40<span>題</span></strong><span>約 ${approxListeningMinutes("mini-core-1", 3) ?? 18} 分鐘</span></p>
           <p class="mini-focus">照片 3 · 應答 10 · 對話 15 · 獨白 12，其中 4 組是圖表題</p>
-          <p class="mini-detail">約為整份聽力的 40%，Part 比例照正式考試。每次重新抽題、避開最近做過的；建議先做 ①，隔一天再做 ②。每題只播一次，作答間隔與完整聽力模擬相同。</p>
+          <p class="mini-detail">約為整份聽力的 40%，題型比例照真實聽力。每次重新抽題、避開最近做過的；建議先做 ①，隔一天再做 ②。每題只播一次，作答間隔與完整聽力模擬相同。</p>
           <div class="mini-last">${listeningFullLast(history, "mini-core-1")}</div>
           <button class="btn primary" data-action="start-form" data-form="mini-core-1">聽力濃縮 ① </button>
           <button class="btn primary" data-action="start-form" data-form="mini-core-2">聽力濃縮 ②</button>
@@ -823,7 +836,7 @@ function renderHome() {
       </div>
       <details class="card-more"><summary>配速與題型說明</summary>
         <p class="muted">正式配速參考：Part 5 約 10 分鐘 30 題、Part 6 約 8 分鐘 16 題、Part 7 約 52 分鐘 54 題。這只是參考，不是必須達到的標準。</p>
-        <p class="muted">Part 5 會涵蓋詞性、時態、介系詞或連接詞、字彙四類；Part 6 每組四題、含句子插入；Part 7 整段含多篇文件的題組。作答時有題型標籤和提醒（可在「題型提示」關閉）。題目為原創模擬題，非 ETS 官方試題。</p>
+        <p class="muted">Part 5 會涵蓋詞性、時態、介系詞或連接詞、字彙四類；Part 6 每組四題、含句子插入；Part 7 整段含多篇文件的題組。作答時有題型標籤和提醒（可在「題型提示」關閉）。題目皆為原創練習。</p>
       </details>
     </section>
     <section class="card listening-full-card mini-practice" id="nav-mini" aria-labelledby="mini-title">
@@ -846,7 +859,7 @@ function renderHome() {
       </div>
       <details class="card-more"><summary>題型與時間說明</summary>
         <p class="muted">聽力：照片 1 題、應答 5 題、對話 6 題、獨白 3 題，含圖表題，至少涵蓋三種應答類型。閱讀：Part 5 涵蓋詞性、時態、介系詞或連接詞、字彙四類，Part 6 含句子插入，Part 7 是單篇短題組。</p>
-        <p class="muted">閱讀每題約 45 秒，12 題 9 分鐘；聽力依音檔長度，含正式停頓。想練更多可以連做幾組，也可以搭配上方每日排程。題目為原創模擬題，非 ETS 官方試題。</p>
+        <p class="muted">閱讀每題約 45 秒，12 題 9 分鐘；聽力依音檔長度，含作答停頓。想練更多可以連做幾組，也可以搭配上方每日排程。題目皆為原創練習。</p>
       </details>
     </section>
     </details>
@@ -861,7 +874,7 @@ function renderHome() {
         <div class="section-label">LISTENING</div>
         <h2>聽力練習</h2>
         <p class="practice-count">${listeningQuestions} 題</p>
-        <p class="muted">集中練習聽力題組，逐組播放與作答。完整模考仍混合四種口音。</p>
+        <p class="muted">集中練習聽力題組，逐組播放與作答。整套練習仍混合四種口音。</p>
         <label for="listen-rate">錄音語速</label>
         <select id="listen-rate" class="btn" data-action="listen-rate" aria-label="錄音語速">${[0.9, 1, 1.1].map((value) => `<option value="${value}" ${audio.getListenRate() === value ? "selected" : ""}>${value.toFixed(1)}×</option>`).join("")}</select>
         <label for="accent-filter">口音練習</label>
@@ -882,21 +895,21 @@ function renderHome() {
 
 
     <details class="card fold more-details" id="nav-mock">
-      <summary><h2>完整模擬考</h2><span class="fold-hint">超過 30 分鐘：快速模考、閱讀 75 分、聽力 45 分、四套 200 題</span></summary>
-    <section class="card quick-card" ><p class="section-kicker">PRACTICE TEST</p><h2>快速模考</h2>
+      <summary><h2>整套練習</h2><span class="fold-hint">較長：快速整套、閱讀 75 分、聽力 45 分、四套 200 題</span></summary>
+    <section class="card quick-card" ><p class="section-kicker">FULL SET</p><h2>快速整套</h2>
       <p>40 題或 60 題，正式模式；可選只考閱讀或聽力。<br>${quickExamTimeCopy()}</p>
       ${sectionChoiceControl("mock-section-quick")}
-      <button class="btn primary" data-action="start-form" data-form="quick-40">開始 40 題快速模考</button>
-      <button class="btn primary" data-action="start-form" data-form="quick-60">開始 60 題快速模考</button>
+      <button class="btn primary" data-action="start-form" data-form="quick-40">開始 40 題快速整套</button>
+      <button class="btn primary" data-action="start-form" data-form="quick-60">開始 60 題快速整套</button>
       <p class="muted" style="margin-top:14px"><b>終極濃縮練習</b>：聽力 Part 1–4＋閱讀 Part 5–7，每個 Part 3–5 題（含圖表題、多文件題），約 17 分鐘，兩套。</p>
       <button class="btn primary" data-action="start-form" data-form="mini-ult-1">濃縮練習 ①（27 題）</button>
       <button class="btn primary" data-action="start-form" data-form="mini-ult-2">濃縮練習 ②（27 題）</button>
       <details class="card-more"><summary>正式模式與音檔說明</summary>
-      <p class="muted">聽力依音檔連續播放，每題只播一次，沒有聽力倒數；完整模考播完才進入閱讀。</p>
+      <p class="muted">聽力依音檔連續播放，每題只播一次，沒有聽力倒數；整套練習聽完才進入閱讀。</p>
       <p class="muted">聽力音檔輪流使用美式、英式、加拿大與澳洲口音。作答後才看得到該題口音。</p>
-      <p class="muted">正式模式：每題只播一次，依正式考試停頓。Part 1、Part 2 每題後約停 5 秒；Part 3、Part 4 會唸出題目，每題後約停 12 秒，有圖表的題目約停 18 秒。</p>
+      <p class="muted">真實節奏：每題只播一次，依真實節奏停頓。Part 1、Part 2 每題後約停 5 秒；Part 3、Part 4 會唸出題目，每題後約停 12 秒，有圖表的題目約停 18 秒。</p>
       <p class="muted">依正式題型與時間近似縮小；對話和文章題組保留完整，因此各 Part 題數不是精確比例。每次從全部題庫隨機組題，依正式題型比例縮小；聽力四種口音平均，最近考過的題目會盡量避開。完成後可查看解析與非官方粗估。</p>
-      <p class="muted">音檔是練習用的合成語音，存在這個網站裡，播放時不連到外部語音服務。不是 ETS 官方錄音。</p>
+      <p class="muted">音檔是練習用的合成語音，存在這個網站裡，播放時不連到外部語音服務。不是真人錄音。</p>
       </details>
     </section>
     <section class="card reading-full-card" aria-labelledby="reading-full-title">
@@ -906,10 +919,10 @@ function renderHome() {
       <div class="reading-full-sets">
         ${[1, 2, 3].map((n) => `<div class="reading-full-set"><div class="rf-info"><h3>閱讀模擬 ${n}</h3>${readingFullLast(history, "read-full-" + n)}</div><div class="rf-actions"><button class="btn primary" data-action="start-form" data-form="read-full-${n}">開始閱讀模擬 ${n}（固定版）</button>${history.some((entry) => entry.formId === "read-full-" + n) ? `<button class="btn" data-action="start-reading-rotation" data-form="read-full-${n}">再練一次（微調版，約 3 成換題）</button>` : ""}</div></div>`).join("")}
       </div>
-      <p class="muted">固定版每次題目相同，方便比較進步；微調版約換 3 成同類型題目。兩者皆為本站原創模擬題，非 ETS 官方試題。</p>
+      <p class="muted">固定版每次題目相同，方便比較進步；微調版約換 3 成同類型題目。兩者皆為本站原創練習。</p>
       <details class="card-more"><summary>配速提示與題目說明</summary>
         <p class="muted">可跳題與回頭修改。作答時畫面上方有配速提示：Part 5 約 10 分、Part 6 約 8 分、Part 7 約 52 分，留約 5 分檢查。提示只是參考，不是必須達到的標準。</p>
-        <p class="muted">題目包含推論、NOT、句子插入位置、同義字、簡訊意圖與跨文件整合題，難度由簡單到進階混合。模擬 2、3 的 Part 7 加重推論與跨文件題（要讀字裡行間、綜合條件推算），文章也比模擬 1 長，更貼近官方的閱讀量與味道。結果頁會顯示每個 Part 的用時與錯題的題型。題目為原創模擬題，不是 ETS 官方試題。</p>
+        <p class="muted">題目包含推論、NOT、句子插入位置、同義字、簡訊意圖與跨文件整合題，難度由簡單到進階混合。模擬 2、3 的 Part 7 加重推論與跨文件題（要讀字裡行間、綜合條件推算），文章也比模擬 1 長，更接近真實的閱讀量。結果頁會顯示每個 Part 的用時與錯題的題型。題目皆為原創練習。</p>
       </details>
     </section>
     <section class="card listening-full-card" id="nav-listening-mock" aria-labelledby="listening-full-title">
@@ -920,16 +933,16 @@ function renderHome() {
         ${[1, 2].map((n) => `<div class="reading-full-set"><div class="rf-info"><h3>聽力模擬 ${n}</h3>${listeningFullLast(history, "listen-full-" + n)}</div><div class="rf-actions"><button class="btn primary" data-action="start-form" data-form="listen-full-${n}">開始聽力模擬 ${n}</button></div></div>`).join("")}
       </div>
       <details class="card-more"><summary>精選說明與時間</summary>
-        <p class="muted">兩套各 100 題，彼此沒有重複題組：四種口音（美、英、加、澳）平均分配，每套都有圖表題與推論題。長度是依音檔加上作答停頓計算（Part 1、2 每題約停 5 秒，Part 3、4 每題約停 8 秒，圖表題約停 12 秒），可能和正式考試的約 45 分鐘略有差距。</p>
-        <p class="muted">建議出發前 2–3 天，聽力和閱讀各完整練 1–2 次，找回手感就好，不必追求分數。音檔是練習用合成語音，題目為原創模擬題，非 ETS 官方試題。</p>
+        <p class="muted">兩套各 100 題，彼此沒有重複題組：四種口音（美、英、加、澳）平均分配，每套都有圖表題與推論題。長度是依音檔加上作答停頓計算（Part 1、2 每題約停 5 秒，Part 3、4 每題約停 8 秒，圖表題約停 12 秒），約 45 分鐘，實際會依音檔略有差距。</p>
+        <p class="muted">聽力和閱讀各整套練 1–2 次，感受節奏就好，不必追求分數。音檔是練習用合成語音，題目皆為原創練習。</p>
       </details>
     </section>
     <section class="card">
       <h2>四套 200 題計時練習</h2>
-      <p>每套可選完整模考、只考閱讀或只考聽力。聽力依音檔連續播放一次，沒有聽力倒數。${formExamTimeCopy()}A、B、C 題目維持原樣；D 保留原有 100 題閱讀，聽力則由 B、C 與非模考題池重組。聽力可暫停，暫停時音檔停在這一題。完整模考進入閱讀後不能返回聽力。</p>
+      <p>每套可選整套練習、只練閱讀或只練聽力。聽力依音檔連續播放一次，沒有聽力倒數。${formExamTimeCopy()}A、B、C 題目維持原樣；D 保留原有 100 題閱讀，聽力則由 B、C 與其他題池重組。聽力可暫停，暫停時音檔停在這一題。整套練習進入閱讀後不能返回聽力。</p>
       ${sectionChoiceControl("mock-section-forms")}
       <div class="row">${['a', 'b', 'c', 'd'].map((id) => `<button class="btn primary" data-action="start-form" data-form="form-${id}">開始第 ${id.toUpperCase()} 套</button>`).join('')}</div>
-      <p class="muted">正式模式：每題只播一次，依正式考試停頓。</p>
+      <p class="muted">真實節奏：每題只播一次，依真實節奏停頓。</p>
     </section>
     </details>
 
@@ -938,7 +951,7 @@ function renderHome() {
 
     <section class="card">
       <h2>題庫說明與其他練習</h2>
-      <p>題庫共 ${n} 題原創模擬練習，依多益題型自行編寫，並非 ETS 官方試題。 All questions are original simulations based on TOEIC question types, not ETS official test questions. 題目附答案與解析；聽力文字稿預設收合，可自行展開，每段最多播放 ${MAX_PLAYS} 次。</p>
+      <p>題庫共 ${n} 題原創練習，題型與情境皆由本站自行編寫，僅供個人學習。 All questions are original and made for personal English practice. 題目附答案與解析；聽力文字稿預設收合，可自行展開，每段最多播放 ${MAX_PLAYS} 次。</p>
       <label for="test-set">今天練哪一套？</label>
       <select id="test-set" class="btn">${bank.meta.sets.map(s=>`<option value="${s.id}">${esc(s.label)} · ${s.durationMin} 分鐘</option>`).join('')}</select>
       <div class="row">
@@ -947,11 +960,10 @@ function renderHome() {
       <div id="unsupported-message">${audio.supported() ? '' : unsupportedNotice()}</div>
     </section>
 
-    <p class="home-collab-note muted"><b>Paul × AI</b> 一起備考：Paul 決定方向與取捨，AI 一起腦力激盪、協助出題，並整理文法與題型，再由 Paul 實際練習、回饋、調整。</p>
+    <p class="home-collab-note muted"><b>Paul × AI</b> 一起學習：Paul 決定方向與取捨，AI 一起腦力激盪、協助出題，並整理文法與題型，再由 Paul 實際練習、回饋、調整。</p>
     <details class="card fold" id="voicecard"><summary><h2>聽力音色</h2><span class="fold-hint">試聽與語速設定</span></summary><p class="muted">先試聽，再開始。音色依此裝置與瀏覽器提供，清單優先排列較自然的候選音色。</p><label for="speech-rate">語速</label> <select class="btn" id="speech-rate"><option value="0.85">0.85× · 精聽</option><option value="1">1× · 正常</option><option value="1.1">1.1× · 挑戰</option></select><div id="voices" class="muted">載入語音中…</div></details>
-    <details class="card fold"><summary><h2>官方樣題與練習方式</h2><span class="fold-hint">官方公開樣題連結</span></summary><p>先做一套練習，再從錯題解析找失分原因；閱讀可獨立練習。可選四套 200 題分段計時練習，或使用短題組；照片題目前有 ${photoCount} 題試做。</p><p><a href="https://www.ets.org/pdfs/toeic/toeic-listening-reading-sample-test.pdf" target="_blank" rel="noopener">ETS 官方公開樣題 PDF（含解答與聽力稿）</a> · <a href="https://toeic.com.tw/toeic/listening-reading/about/content/" target="_blank" rel="noopener">台灣官方題型與時間</a></p><p class="muted">官方內容於來源頁開啟；本機題庫與官方樣題分開。正式閱讀為 100 題、75 分鐘。</p></details>
-    <details class="card fold"><summary><h2>正式考試與素材庫</h2><span class="fold-hint">正式題數、時間與官方範例</span></summary><p>正式 Listening 100 題／約 45 分鐘；Reading 100 題／75 分鐘。實際作答約 2 小時，連基本資料及問卷約 2.5 小時。</p><details><summary>查看正式題數分配</summary><p>Part 1 照片 6 題 · Part 2 應答 25 題 · Part 3 對話 39 題 · Part 4 獨白 30 題。</p><p>Part 5 句子填空 30 題 · Part 6 段落填空 16 題 · Part 7 單篇 29 題、多篇 25 題。</p></details><p>台灣官方範例（在來源頁練習與核對答案）：</p><ul><li><a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample03.html" target="_blank" rel="noopener">Part 3 聽力對話</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample04.html" target="_blank" rel="noopener">Part 4 聽力獨白</a></li><li><a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample05.html" target="_blank" rel="noopener">Part 5 句子填空</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample06.html" target="_blank" rel="noopener">Part 6 段落填空</a> · <a href="https://www.toeic.com.tw/sample-test/toeic-listening-reading/sample07_03.html" target="_blank" rel="noopener">Part 7 多篇閱讀</a></li></ul><p class="muted">新增挑戰 03：聽力 20 題＋閱讀 20 題；也可只選閱讀 03。做完可以依錯題與弱項，決定下一回要練聽力、閱讀或照片題。</p></details>
 
+    ${EXAM_PREP_UI ? examInfoFolds() : ""}
     ${history.length ? `<section class="card"><h2>作答紀錄</h2><table><thead><tr><th>日期</th><th>類型</th><th>正確率</th><th>耗時</th><th></th></tr></thead><tbody>
       ${history.slice().reverse().slice(0, 15).map((h) => `<tr><td>${new Date(h.date).toLocaleString("zh-TW", { hour12: false })}</td><td>${h.mode === "diagnostic" ? "完整／混合" : h.mode === "review" ? "錯題複習" : h.mode === "reading" ? "閱讀專練" : h.mode === "listening" ? "聽力專練" : "弱項練習"}${sectionBadge(h.section)}${readingVariantBadge(h)}${h.peeked ? ' <span class="tag practice">練習成績</span>' : ''}</td><td>${Math.round((h.correct / h.total) * 100)}%</td><td>${formatDuration(h.secUsed)}</td><td><button class="btn small" data-action="view" data-id="${h.id}">檢視</button></td></tr>`).join("")}
       </tbody></table></section>` : ""}
@@ -1043,7 +1055,7 @@ function lessonQuizHtml(lesson) {
 function readingSkimHtml() {
   const sections = pickReadingSkim(bank);
   const minutes = eveStudyMinutes(sections) - 3;
-  return `<section class="card" id="reading-skim"><p class="section-kicker">READING · 考前快速過一遍</p><h2>Part 5、6、7 重點題型（約 ${minutes} 分鐘）</h2><p class="muted">挑最容易卡關的型態，選一個答案就立刻看到對錯與解析。不計分、不計時；累了就停。全部是題庫既有的題目。</p></section>${sections.map((section) => `<section class="eve-section"><h2>${esc(section.title)} <span class="muted">· 約 ${section.minutes} 分</span></h2><p class="notice">${esc(section.hint)}</p>${eveGuideTips(section.part)}${section.items.map((item) => eveGroupHtml(item.group, item.questionIds)).join("")}</section>`).join("")}`;
+  return `<section class="card" id="reading-skim"><p class="section-kicker">READING · 快速過一遍</p><h2>Part 5、6、7 重點題型（約 ${minutes} 分鐘）</h2><p class="muted">挑最容易卡關的型態，選一個答案就立刻看到對錯與解析。不計分、不計時；累了就停。全部是題庫既有的題目。</p></section>${sections.map((section) => `<section class="eve-section"><h2>${esc(section.title)} <span class="muted">· 約 ${section.minutes} 分</span></h2><p class="notice">${esc(section.hint)}</p>${eveGuideTips(section.part)}${section.items.map((item) => eveGroupHtml(item.group, item.questionIds)).join("")}</section>`).join("")}`;
 }
 function ultLessonHtml(lesson) {
   const zhText = ZH.lessons?.[lesson.id]?.transcript;
@@ -1059,12 +1071,12 @@ function renderUltimate() {
       return group ? eveGroupHtml(group, group.questions.map((q) => q.id)) : "";
     }).join("");
     const tipList = part.tips.map(([en, zh]) => `<li>${esc(en)}<br><span class="zh-line" lang="zh-Hant">${esc(zh)}</span></li>`).join("");
-    return `<section class="eve-section"><h2>${esc(part.title)} <span class="muted">· 約 ${part.minutes} 分</span></h2><p class="notice"><b>${esc(part.direction.en)}</b><br><span lang="zh-Hant">${esc(part.direction.zh)}</span></p><div class="eve-guide"><p><b>Tips</b></p><ul>${tipList}</ul></div>${items}</section>`;
+    return `<section class="eve-section"><h2>${esc(part.title)} <span class="muted">· 約 ${part.minutes} 分</span></h2>${EXAM_PREP_UI ? `<p class="notice"><b>${esc(part.direction.en)}</b><br><span lang="zh-Hant">${esc(part.direction.zh)}</span></p><div class="eve-guide"><p><b>Tips</b></p><ul>${tipList}</ul></div>` : ""}${items}</section>`;
   }).join("");
-  app.innerHTML = `<section class="card"><p class="section-kicker">ULTIMATE PICK · 終極精選</p><h1>終極精選（約 ${ultimateMinutes()} 分鐘）</h1><p>${esc(ULT_INTRO_EN)}</p><p class="zh-line" lang="zh-Hant">${esc(ULT_INTRO_ZH)}</p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
-    <section class="card eve-tips"><h2>考試當天的 6 個 tips <span class="muted">· 約 3 分</span></h2><ol>${tips}</ol></section>
+  app.innerHTML = `<section class="card"><p class="section-kicker">DAILY PICK · 今日精選</p><h1>今日精選（約 ${ultimateMinutes()} 分鐘）</h1><p>${esc(ULT_INTRO_EN)}</p><p class="zh-line" lang="zh-Hant">${esc(ULT_INTRO_ZH)}</p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
+    ${EXAM_PREP_UI ? `<section class="card eve-tips"><h2>考試當天的 6 個 tips <span class="muted">· 約 3 分</span></h2><ol>${tips}</ol></section>` : ""}
     ${sections}
-    <section class="card"><p>看完了，就把它合上。Done — close it and rest.</p><div class="row"><button class="btn primary" data-action="home">回首頁</button></div></section>`;
+    <section class="card"><p>今天就到這裡。That is enough for today.</p><div class="row"><button class="btn primary" data-action="home">回首頁</button></div></section>`;
   window.scrollTo(0, 0);
 }
 function renderLessons(jumpToSkim = false) {
@@ -1100,7 +1112,7 @@ function resumeCard() {
   const title = bank.meta.sets.find((set) => set.id === session.formId)?.label ?? (session.mode === 'reading' ? '閱讀練習' : session.mode === 'listening' ? '聽力練習' : '上次練習');
   const officialListening = session.official && session.phase === "listening";
   const place = officialListening
-    ? `${listenProgressLabel(session.officialProgress)} · 正式模式：每題只播一次，依正式考試停頓`
+    ? `${listenProgressLabel(session.officialProgress)} · 真實節奏：每題只播一次，依真實節奏停頓`
     : `${group?.section === 'listening' ? '聽力' : '閱讀'} · Part ${group?.part ?? ''} · 第 ${session.cur + 1} 組<br>剩餘 ${formatDuration(Math.ceil(remainingMs(session) / 1000))}${Number.isFinite(session.pausedRemainingMs) ? '（已暫停）' : ''}`;
   return `<section class="card" aria-label="上次未完成的測驗"><h2>接續上次測驗</h2><p><b>${esc(title)}</b> ${readingVariantBadge(session)} · 已答 ${answered}/${qs.length} 題</p>
     <p>${place}</p>
@@ -1340,6 +1352,7 @@ function updatePaceHint(leftSeconds) {
 }
 
 function paceHintBlock(g) {
+  if (!EXAM_PREP_UI) return "";
   if (!session?.partSecs || !isReadingFullForm(session.formId)) return "";
   const hint = paceHint(g.part, Math.ceil(remainingMs(session) / 1000), session.partSecs);
   return `<section class="pace-card"><p class="pace-summary">${esc(paceSummary())}</p></section>`;
@@ -1347,6 +1360,7 @@ function paceHintBlock(g) {
 
 // The live hint sits inside the sticky top bar so it stays visible while scrolling a long passage.
 function paceLine(g) {
+  if (!EXAM_PREP_UI) return "";
   if (!session?.partSecs || !isReadingFullForm(session.formId)) return "";
   const hint = paceHint(g.part, Math.ceil(remainingMs(session) / 1000), session.partSecs);
   return `<p id="pace-hint" class="pace-hint pace-inline${hint.behind ? " behind" : ""}" aria-live="polite">${esc(hint.text)}</p>`;
@@ -1366,7 +1380,7 @@ function isPartIntro(group) {
 }
 
 function partTipBlock(group) {
-  if (!isPartIntro(group)) return "";
+  if (!EXAM_PREP_UI || !isPartIntro(group)) return "";
   const tip = tipForPart(group.part);
   if (!tip) return "";
   if (!showTips()) return `<p class="part-tip"><button type="button" class="linkish" data-action="show-tips">顯示考前技巧</button></p>`;
@@ -1416,7 +1430,7 @@ function renderTest() {
   if (Number.isFinite(session.pausedRemainingMs)) {
     stopTimer();
     const pausedNote = officialListening
-      ? `${listenProgressLabel(session.officialProgress)}。音檔停在這一題，繼續後從剛才的位置接著播。正式模式：每題只播一次，依正式考試停頓`
+      ? `${listenProgressLabel(session.officialProgress)}。音檔停在這一題，繼續後從剛才的位置接著播。真實節奏：每題只播一次，依真實節奏停頓`
       : `剩餘時間 <b>${formatDuration(Math.ceil(remainingMs(session) / 1000))}</b>。作答與倒數已暫停，進度已存在這個瀏覽器。`;
     const mistakes = answeredWrong(sessionQuestions(), session.answers);
     app.innerHTML = `<section class="card"><h1>${officialListening ? "聽力已暫停" : "測驗已暫停"}</h1><p>${pausedNote}</p>
@@ -1437,7 +1451,7 @@ function renderTest() {
   applyTypeMode();
   app.innerHTML = `
     <div class="topbar">
-      <div><span class="tag">${session.mode === "review" ? "錯題複習" : g.section === "listening" ? "Listening" : "Reading"}</span><span class="tag">Part ${g.part}</span><span class="muted">${esc(g.title ?? "")}</span>${readingVariantBadge(session)}${session.official ? `<span class="tag">正式模式：每題只播一次，依正式考試停頓</span>` : ""}</div>
+      <div><span class="tag">${session.mode === "review" ? "錯題複習" : g.section === "listening" ? "Listening" : "Reading"}</span><span class="tag">Part ${g.part}</span><span class="muted">${esc(g.title ?? "")}</span>${readingVariantBadge(session)}${session.official ? `<span class="tag">真實節奏：每題只播一次，依真實節奏停頓</span>` : ""}</div>
       <div class="row">${clock}<span class="muted" id="count">${answeredCount}/${qs.length} 已答</span><button class="btn small" data-action="pause-timer">暫停／看估分</button><button class="btn small" data-action="leave-test">回首頁</button><button class="btn small primary" data-action="submit">提前交卷</button></div>
       ${paceLine(g)}
     </div>
@@ -1494,7 +1508,7 @@ function progressCard(questions, answers) {
         <details class="pause-review-explanation"><summary>查看答錯原因</summary><div class="explain">${q.explanation ? esc(q.explanation) : '此題尚未提供解析，可先依正確答案自行檢查。'}</div>${wrongReasonPicker(q.id)}</details></article>`;
     }).join('')}
   </section>` : `<section class="pause-review"><h2>本次錯題</h2><p class="muted">目前沒有已答錯的題目。未作答題目不列為錯題。</p></section>`;
-  return `<section class="card"><h2>目前作答表現</h2><p class="notice">僅依已答題推算，空白題不算錯。下列分數區間是練習參考，並非 ETS 分數；選題難度和樣本量會影響結果。ETS 每份試卷另行換算量尺分數，<a href="https://www.ets.org/content/dam/ets-org/fr/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf" target="_blank" rel="noopener">官方說明</a>。</p>
+  return `<section class="card"><h2>目前作答表現</h2><p class="notice">僅依已答題推算，空白題不算錯。下列分數區間是練習參考，僅供練習參考；選題難度和樣本量會影響結果。ETS 每份試卷另行換算量尺分數，<a href="https://www.ets.org/content/dam/ets-org/fr/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf" target="_blank" rel="noopener">官方說明</a>。</p>
     <p><b>總分粗估：</b>${total}<br><b>聽力粗估：</b>${range('listening')}<br><b>閱讀粗估：</b>${range('reading')}</p>
     ${Object.entries(labels).map(([key, label]) => { const v = progress.categories[key]; return `<div class="skillrow"><div>${label}</div><div>${v.n ? `${v.c}/${v.n}（${Math.round(v.c / v.n * 100)}%）` : '尚無已答題'}</div></div>`; }).join('')}
   </section>${wrongReview}`;
@@ -1516,7 +1530,7 @@ function listenRateControl() {
 function audioBlock(g) {
   if (!allowsReplay(session)) {
     return `<div class="audio official-audio" data-gid="${g.id}">
-      <p class="muted official-label">正式模式：每題只播一次，依正式考試停頓</p>
+      <p class="muted official-label">真實節奏：每題只播一次，依真實節奏停頓</p>
       <p class="muted"><span class="status" data-official-status role="status">聽力連續播放中</span> <button class="btn small" data-action="official-resume-audio" hidden>點一下繼續播放</button></p>
     </div>`;
   }
@@ -1549,9 +1563,9 @@ function renderPeek() {
   audio.stop();
   const questions = sessionQuestions();
   const mistakes = answeredWrong(questions, session.answers);
-  app.innerHTML = `<div class="peek-bar"><button class="btn primary" data-action="resume-timer">回到考試</button><span class="muted">看目前錯題（${mistakes.length}）</span></div>
+  app.innerHTML = `<div class="peek-bar"><button class="btn primary" data-action="resume-timer">回到練習</button><span class="muted">看目前錯題（${mistakes.length}）</span></div>
     <h1>目前錯題</h1>
-    ${session.peeked ? `<p><span class="tag practice">練習成績</span> 這次不計入五力估分與最佳成績。回到考試後，已作答的題不能再改。</p>` : ""}
+    ${session.peeked ? `<p><span class="tag practice">練習成績</span> 這次不計入五力估分與最佳成績。回到練習後，已作答的題不能再改。</p>` : ""}
     <div class="peek-list">${mistakes.length ? mistakes.map((q) => peekItem(q, questions)).join("") : `<section class="card"><p>目前沒有已答錯的題目。未作答的題不算錯。</p></section>`}</div>`;
   window.scrollTo(0, 0);
 }
@@ -1915,7 +1929,7 @@ function renderResult(entry, showAll = false) {
       : `${L && R ? `總分 ≈ ${L.low + R.low}–${L.high + R.high}（中間值約 ${L.mid + R.mid}）<br>` : ''}${L ? `Listening ≈ ${L.low}–${L.high}（${L.answered} 題）` : "聽力樣本不足"}　${R ? `Reading ≈ ${R.low}–${R.high}（${R.answered} 題）` : "閱讀樣本不足"}`;
   const estimate = entry.peeked
     ? `<p class="notice" style="margin-top:12px"><span class="tag practice">練習成績</span> 這次看過暫停中的錯題，不計入五力估分與最佳成績。錯題仍會留在錯題複習。</p>`
-    : `<p class="notice" style="margin-top:12px">已答題粗估（空白題不納入；各區至少答 5 題才顯示；非 ETS 成績）。本站依目前答對比例推估；正式 TOEIC 會依試卷難度等化，將原始答對數換成量尺分數，因此兩者可能不同，也沒有通過或不通過：<br>${sectionLine}</p>`;
+    : `<p class="notice" style="margin-top:12px">已答題粗估（空白題不納入；各區至少答 5 題才顯示；僅供練習參考）。本站依目前答對比例推估；真實測驗會依難度等化，將原始答對數換成量尺分數，因此兩者可能不同，也沒有通過或不通過：<br>${sectionLine}</p>`;
   const bandSummary = [
     ["聽力", L && scoreBand("listening", L.mid)],
     ["閱讀", R && scoreBand("reading", R.mid)]
@@ -1930,7 +1944,7 @@ function renderResult(entry, showAll = false) {
     </div>
     ${estimate}</section>
 
-    <section class="card"><h2>目標能力正答率</h2><p class="muted">依本次已作答題目呈現的練習統計，非 ETS 官方成績報告。每項少於 5 題時，結果僅供參考。</p><div class="ability-list">${abilityReport}</div></section>
+    <section class="card"><h2>目標能力正答率</h2><p class="muted">依本次已作答題目呈現的練習統計，僅供練習參考。每項少於 5 題時，結果僅供參考。</p><div class="ability-list">${abilityReport}</div></section>
 
     ${bandSummary ? `<section class="card"><h2>分數區間能力參考</h2><p class="muted">依本站非官方估分提供練習方向。以下為原創改寫的學習建議，不是 ETS 對個人的能力診斷。</p>${bandSummary}<p class="tips-sources">參考：<a href="https://www.ets.org/content/dam/ets-org/fr/pdfs/toeic/toeic-listening-reading-score-descriptors.pdf" target="_blank" rel="noopener">ETS 聽力與閱讀分數描述</a> · <a href="https://www.ets.org/content/dam/ets-org/fr/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf" target="_blank" rel="noopener">ETS 應試者手冊：量尺分數與等化</a></p></section>` : ""}
 
@@ -1979,7 +1993,7 @@ function paperPreviewBlock() {
   const next = groupById(session.groupIds[session.cur + 1]);
   const current = groupById(session.groupIds[session.cur]);
   const target = next && next.part >= 3 ? next : null;
-  const toggle = `<label class="muted paper-preview-toggle"><input type="checkbox" id="paper-preview"${paperPreviewOn() ? " checked" : ""}> 紙本預讀：顯示下一組題目（正式考試是紙本，看得到下一組）</label>`;
+  const toggle = `<label class="muted paper-preview-toggle"><input type="checkbox" id="paper-preview"${paperPreviewOn() ? " checked" : ""}> 紙本預讀：顯示下一組題目（紙本練習可以直接看到，看得到下一組）</label>`;
   if (!target || current?.part < 3 && target.part < 3) return `<p class="type-switch">${toggle}</p>`;
   const qsHtml = target.questions.map((q) => `<div class="preview-q"><p><b>${esc(q.prompt)}</b></p><ol type="A" class="preview-options">${q.options.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></div>`).join("");
   return `<p class="type-switch">${toggle}</p><section class="card preview-card"${paperPreviewOn() ? "" : " hidden"} aria-label="下一組預讀"><p class="section-kicker">NEXT · 預讀下一組 Part ${target.part}</p>${target.image ? `<img class="question-image" src="${esc(target.image)}" alt="下一組附圖">` : ""}${graphicHtml(target.graphicView)}${qsHtml}</section>`;

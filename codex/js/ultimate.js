@@ -1,8 +1,8 @@
 // 終極精選 30 分鐘：Part 1–7 的 Tips、重要方向與最值得看的題目，全部中英對照。不計分、不計時，選答案立刻看對錯與解析。
 // 題目是題庫與聽力小課程裡既有的內容，固定選題；個人整理，非官方。
 
-export const ULT_INTRO_EN = "Ultimate Pick · about 30 minutes · English on top, Chinese below · tap an answer to see right or wrong at once.";
-export const ULT_INTRO_ZH = "終極精選，約 30 分鐘，英文在上、中文在下；點選一個答案就立刻看到對錯與解析。不計分、不計時，累了就停。";
+export const ULT_INTRO_EN = "Daily Pick · about 30 minutes · English on top, Chinese below · tap an answer to see right or wrong at once.";
+export const ULT_INTRO_ZH = "今日精選，約 30 分鐘，英文在上、中文在下；點選一個答案就立刻看到對錯與解析。不計分、不計時，累了就停。";
 
 export const ULT_DAY_TIPS = [
   { en: "Marking", zh: "劃卡", tip: "Mark as soon as you decide; one solid fill is enough. Check the question number at every new Part.", tipZh: "決定了就立刻劃，劃一次劃滿即可；每換一個 Part，核對題號有沒有對上。" },
@@ -15,7 +15,7 @@ export const ULT_DAY_TIPS = [
 
 export const ULT_PARTS = [
   {
-    part: 1, title: "Part 1 照片題 · Photographs", minutes: 2,
+    part: 1, title: "照片描述 · Picture description", minutes: 2,
     direction: { en: "Action vs. state", zh: "看「動作 vs. 狀態」" },
     tips: [
       ["putting on = in the act of dressing; wearing = already dressed.", "putting on 是「正在穿」，wearing 是「穿著」。"],
@@ -25,7 +25,7 @@ export const ULT_PARTS = [
     items: [{ kind: "lesson", id: "part1-measuring-parts" }, { kind: "bank", id: "g-photo-04" }]
   },
   {
-    part: 2, title: "Part 2 應答題 · Question–Response", minutes: 3,
+    part: 2, title: "簡短應答 · Quick replies", minutes: 3,
     direction: { en: "Indirect answers", zh: "看「迂迴回答」" },
     tips: [
       ["Native speakers often do not say yes/no: \"Not yet\", \"I haven't seen…\", a counter-question, or pass it to someone else.", "母語人士常不直接說 yes/no：「還沒」「我還沒看」、反問、或推給別人。"],
@@ -35,7 +35,7 @@ export const ULT_PARTS = [
     items: [{ kind: "lesson", id: "part2-brochures" }, { kind: "bank", id: "g-xl-p2-03" }, { kind: "bank", id: "g-a-p2-03" }]
   },
   {
-    part: 3, title: "Part 3 對話 · Conversations（圖表題）", minutes: 3,
+    part: 3, title: "對話與圖表 · Conversations with a graphic", minutes: 3,
     direction: { en: "Scan the questions, then match the graphic", zh: "題幹掃描＋圖表對應" },
     tips: [
       ["Read the question stems first: who, what, which.", "先讀題幹：問誰、問什麼、哪一個。"],
@@ -45,7 +45,7 @@ export const ULT_PARTS = [
     items: [{ kind: "bank", id: "g-gm-p3-05" }]
   },
   {
-    part: 4, title: "Part 4 獨白 · Talks", minutes: 3,
+    part: 4, title: "獨白 · Short talks", minutes: 3,
     direction: { en: "Announcements: what changed, when, why", zh: "公告類：改了什麼、何時改、為什麼改" },
     tips: [
       ["Identify the speaker and audience in the first sentence or two.", "開頭一兩句先判斷說話者與聽眾。"],
@@ -55,7 +55,7 @@ export const ULT_PARTS = [
     items: [{ kind: "lesson", id: "part4-parking-closure" }]
   },
   {
-    part: 5, title: "Part 5 單句填空 · Incomplete Sentences", minutes: 4,
+    part: 5, title: "句子填空 · Sentence completion", minutes: 4,
     direction: { en: "Vocabulary, verb forms, prepositions and conjunctions", zh: "字彙換字、動詞形式、介系詞與連接詞" },
     tips: [
       ["Check the position first: noun, adjective, adverb, or verb?", "先看空格的位置：名詞、形容詞、副詞還是動詞？"],
@@ -68,7 +68,7 @@ export const ULT_PARTS = [
     ]
   },
   {
-    part: 6, title: "Part 6 段落填空 · Text Completion", minutes: 4,
+    part: 6, title: "段落填空 · Text completion", minutes: 4,
     direction: { en: "Function in context, sentence insertion", zh: "字彙功能與句子插入" },
     tips: [
       ["Read the sentence before and after the blank; do not treat it like Part 5.", "前後句都讀，不要當成 Part 5 單句題。"],
@@ -77,7 +77,7 @@ export const ULT_PARTS = [
     items: [{ kind: "bank", id: "g-new-text" }]
   },
   {
-    part: 7, title: "Part 7 閱讀理解 · Reading Comprehension", minutes: 8,
+    part: 7, title: "閱讀理解 · Reading", minutes: 8,
     direction: { en: "Cross-referencing, conditions, NOT", zh: "跨篇交叉比對、條件字、NOT" },
     tips: [
       ["Circle unless / only if / no later than, then verify with dates or numbers in the other document.", "條件字圈起來，再用另一份文件的日期或數字驗證。"],

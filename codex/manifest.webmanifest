@@ -1,7 +1,7 @@
 {
-  "name": "TOEIC 950+ Challenge",
-  "short_name": "TOEIC 950+",
-  "description": "原創 TOEIC 模考練習（非官方），可離線使用。",
+  "name": "Well Said · Biz English",
+  "short_name": "Well Said",
+  "description": "跟 Paul 一起練商務英文：四種口音（美、英、加、澳）的聽力，加上商務文章閱讀，每天一點點（原創練習，可離線使用）。",
   "lang": "zh-Hant",
   "start_url": "./",
   "scope": "./",

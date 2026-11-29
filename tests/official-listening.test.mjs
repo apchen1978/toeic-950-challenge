@@ -94,7 +94,7 @@ test("official listening plays once at 1.0x and practice keeps the stored rate",
   for (const formId of ["quick-40", "quick-60", "form-a", "form-b", "form-c"]) assert.equal(isOfficialForm(formId), true);
   assert.equal(isOfficialForm("photo-pilot"), false);
   const app = readFileSync(new URL("../codex/js/app.js", import.meta.url), "utf8");
-  assert.match(app, /正式模式：每題只播一次，依正式考試停頓/);
+  assert.match(app, /真實節奏：每題只播一次，依真實節奏停頓/);
   assert.match(app, /id="listen-progress"/);
   assert.match(app, /依音檔/);
   assert.match(app, /if \(session\?\.official && session\.phase === "listening"\) return;/);
