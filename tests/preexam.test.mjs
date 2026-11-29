@@ -41,36 +41,27 @@ test("there are ten traps covering listening, grammar and Part 7, plus pacing, r
   for (const source of PREEXAM_SOURCES) assert.match(source.href, /^https:\/\//);
 });
 
-test("the home page opens with the 30-minute Ultimate Pick, then the exam-day card, today, review and the folded mocks, each with its own nav pill (Paul, 2026-11-29)", () => {
-  assert.ok(app.includes('["nav-ult", "精選"], ["nav-preexam", "考前"]'));
-  assert.ok(app.includes('["nav-mock", "模考"]'));
+test("the home page opens with the Daily Pick; exam-prep blocks are behind a flag and the long mocks are folded away (Paul, 2026-11-29)", () => {
+  assert.ok(app.includes('["nav-ult", "今日精選"], ["nav-review", "複習"], ["nav-more", "更多練習"]'));
+  assert.ok(app.includes('["nav-practice", "練習"], ["nav-mock", "整套"]];'));
+  assert.ok(app.includes("const EXAM_PREP_UI = false;"), "exam prep UI is switched off");
+  assert.ok(app.includes("EXAM_PREP_UI ? preExamCard()") && app.includes("EXAM_PREP_UI ? examPrepBlocks()") && app.includes("EXAM_PREP_UI ? examInfoFolds()"), "exam prep blocks are guarded by the flag");
   const ult = app.indexOf('id="nav-ult"');
-  const card = app.indexOf("${preExamCard()}");
   const today = app.indexOf("${todayStrip(");
+  const more = app.indexOf('id="nav-more"');
   const mock = app.indexOf('id="nav-mock"');
-  assert.ok(ult > 0 && card > ult && today > card && mock > today, "order must be Ultimate Pick, exam-day card, today, then the mock fold");
+  assert.ok(ult > 0 && today > ult && more > today && mock > more, "order must be Daily Pick, today, more practice, then the mock fold");
   for (const action of ["preexam-open", "preexam-reset", "start-warmup", "preexam-tick"]) assert.ok(app.includes(action), action);
-  assert.ok(app.includes('from "./preexam.js"') && app.includes("PREEXAM_BLOCKS"));
   assert.ok(app.includes('data-action="ultimate"') && app.includes("function renderUltimate"));
 });
 
-test("compact home: nav follows page order; practice longer than 30 minutes is folded away", () => {
-  assert.ok(app.includes('["nav-ult", "精選"], ["nav-preexam", "考前"], ["nav-review", "複習"], ["nav-more", "更多練習"], ["nav-phrases", "片語"]'));
-  assert.ok(app.includes('["nav-practice", "練習"], ["nav-mock", "模考"]];'));
-  assert.ok(app.indexOf('<section class="card" id="nav-review">') > app.indexOf("${preExamCard()}"), "review comes after the first blocks");
-  assert.ok(app.includes('<details class="card fold more-details" id="nav-more">'), "more practice is folded");
-  assert.ok(app.includes('<details class="card fold more-details" id="nav-mock">'), "full mocks are folded");
-  assert.ok(app.indexOf('id="offline-card"') > app.indexOf("${phrasesSection()}"), "offline card moves below the study sections");
-});
-
-test("home page order: Ultimate Pick, exam-day card, today strip, last result, wrong-answer analysis, tips, folded practice, study sections, folded mocks", () => {
-  const markers = [
-    'id="nav-ult"', "${preExamCard()}", "${todayStrip(", 'id="plan-card"', "<h2>最近成績</h2>", 'id="nav-review"', "<h2>錯題複習</h2>", 'class="card tips-card"',
-    'id="nav-more"', "${phrasesSection()}", "${grammarSection()}",
-    'id="nav-mock"', 'class="card reading-full-card"', 'id="nav-listening-mock"', "<h2>四套 200 題計時練習</h2>", 'id="offline-card"', "<h2>題庫說明與其他練習</h2>", "<h2>作答紀錄</h2>"
-  ];
-  const at = markers.map((m) => [m, app.indexOf(m)]);
-  for (const [m, i] of at) assert.ok(i > 0, "missing " + m);
-  for (let k = 1; k < at.length; k += 1) assert.ok(at[k][1] > at[k - 1][1], at[k][0] + " must come after " + at[k - 1][0]);
-  assert.ok(app.indexOf("${session ? resumeCard()") < app.indexOf('id="nav-ult"'), "an unfinished session shows its resume card above everything else");
+test("the visible home page no longer mentions the exam brand or exam-prep wording", () => {
+  const page = readFileSync(new URL("../codex/index.html", import.meta.url), "utf8");
+  const manifest = readFileSync(new URL("../codex/manifest.webmanifest", import.meta.url), "utf8");
+  for (const text of [page, manifest]) assert.ok(!/TOEIC|多益|ETS/i.test(text), "no exam brand in the page shell or manifest");
+  const start = app.indexOf('<header class="home-header">');
+  const end = app.indexOf(String.fromCharCode(10) + "function ", start);
+  const home = app.slice(start, end);
+  assert.ok(start > 0 && end > start);
+  assert.ok(!/TOEIC|多益|\bETS\b|備考|模考/.test(home), "home template has no exam brand or prep wording");
 });

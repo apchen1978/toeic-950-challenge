@@ -107,14 +107,13 @@ test('every new multiple-document group has a cited cross-reference question', (
   }
 });
 
-test('app and bank identify the questions as original simulations, not ETS material', () => {
+test('app, page, readme and bank say the questions are original practice material for personal study', () => {
   const app = readFileSync(new URL('../codex/js/app.js', import.meta.url), 'utf8');
   const page = readFileSync(new URL('../codex/index.html', import.meta.url), 'utf8');
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
   const disclaimer = bank.meta.disclaimer;
   for (const text of [app, page, readme, disclaimer]) {
-    assert.match(text, /並非 ETS 官方試題/);
-    assert.match(text, /original simulations/i);
-    assert.match(text, /ETS/i);
+    assert.match(text, /original/i);
+    assert.match(text, /personal English practice/i);
   }
 });

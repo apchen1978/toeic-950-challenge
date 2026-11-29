@@ -38,7 +38,7 @@ export const GRAMMAR = [
       ["It is essential that the report be submitted by Friday.", "報告務必在週五前提交。（be，不是 is）"],
       ["The contract requires that payment be made in full.", "合約要求全額付款。"]
     ],
-    trap: "第三人稱單數不加 -s，被動用 be，不用 is／are。選項若同時有「原形」和「should ＋ 原形」，現實英文兩者都可，但多益通常只放一個對的；選項裡有 reduces／is 這種變化形，就是陷阱。另外 insist 如果是「堅持說某事是事實」，就不用原形：She insisted that she was at home.",
+    trap: "第三人稱單數不加 -s，被動用 be，不用 is／are。選項若同時有「原形」和「should ＋ 原形」，現實英文兩者都可，但通常只放一個對的；選項裡有 reduces／is 這種變化形，就是陷阱。另外 insist 如果是「堅持說某事是事實」，就不用原形：She insisted that she was at home.",
     quiz: [
       { q: "The board requires that all expense reports ____ submitted by the fifth of each month.", options: ["is", "are", "be", "being"], answer: 2, why: "require ＋ that ＋ 主詞 ＋ 原形；被動用 be submitted。" },
       { q: "Ms. Park recommended that the team ____ the proposal before the meeting.", options: ["review", "reviews", "reviewed", "reviewing"], answer: 0, why: "recommend 後 that 子句用原形，不管主詞是單數還是複數、不管時態。" },
@@ -156,7 +156,7 @@ export const GRAMMAR = [
       ["All completed forms must be returned to the office.", "所有填妥的表格要交回辦公室。"],
       ["Employees working overtime will receive extra pay.", "加班的員工會有額外薪資。"]
     ],
-    trap: "先問：名詞是做這件事，還是被這件事影響？forms 不會自己 complete，所以是 completed forms。多益常考 an increasing number of、a growing demand、a leading company、a qualified candidate。",
+    trap: "先問：名詞是做這件事，還是被這件事影響？forms 不會自己 complete，所以是 completed forms。常考 an increasing number of、a growing demand、a leading company、a qualified candidate。",
     quiz: [
       { q: "Please send the ____ documents to the legal department.", options: ["sign", "signing", "signed", "signs"], answer: 2, why: "文件是被簽署的，用過去分詞 signed。" },
       { q: "The ____ news about the merger made the staff nervous.", options: ["surprised", "surprising", "surprise", "surprisingly"], answer: 1, why: "news 是令人驚訝的，用 -ing。" },

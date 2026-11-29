@@ -22,7 +22,7 @@ test('reading mock card, result badges and fallback render the fixed-version lab
   const html = render('`' + readingCard + '`', { history });
   for (const n of [1, 2, 3]) assert.ok(html.includes(`開始閱讀模擬 ${n}（固定版）`));
   assert.ok(html.includes('再練一次（微調版，約 3 成換題）'));
-  assert.match(html, /<\/div>\s*<p class="muted">固定版每次題目相同，方便比較進步；微調版約換 3 成同類型題目。兩者皆為本站原創模擬題，非 ETS 官方試題。<\/p>/);
+  assert.match(html, /<\/div>\s*<p class="muted">固定版每次題目相同，方便比較進步；微調版約換 3 成同類型題目。兩者皆為本站原創練習。<\/p>/);
   const badge = render('readingVariantBadge(entry)', { entry: history[0] });
   const rotationBadge = render('readingVariantBadge(entry)', { entry: { ...history[0], readingVariant: 'rotation' } });
   const fallback = render('`' + fallbackLine + '`', { session: { readingRotationFallback: true } });

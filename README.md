@@ -1,6 +1,6 @@
-# TOEIC 950+ Challenge
+# Well Said · Biz English
 
-個人用 TOEIC 模考練習站（非官方）。純靜態網站，無後端、無 build。正式練習頁在 `codex/`；網站根目錄會轉到那一頁。部署、預覽、測試與 service worker 見 [DEPLOYMENT.md](DEPLOYMENT.md)。
+跟 Paul 一起練商務英文的個人學習站：四種口音（美、英、加、澳）的聽力，加上商務文章閱讀。純靜態網站，無後端、無 build。正式練習頁在 `codex/`；網站根目錄會轉到那一頁。部署、預覽、測試與 service worker 見 [DEPLOYMENT.md](DEPLOYMENT.md)。
 
 ## 本機預覽
 ```
@@ -15,8 +15,8 @@ npm test              # 單元測試（題庫結構 + 計分）
 - 根目錄 `data/questions.json`、`js/scoring.js`、`js/skills.js`：舊的 30 題題庫，單元測試仍會讀。畫面上不再使用。
 
 ## 注意
-- 本 App 題目為依多益題型自行編寫的模擬題，並非 ETS 官方試題。 All questions are original simulations based on TOEIC question types; none are official ETS test questions.
-- 分數為「非官方估計」，不等同 ETS 成績。 Scores are unofficial estimates and do not represent an ETS score.
+- 本站題目皆為原創的英語練習，僅供個人學習使用。 All questions are original and made for personal English practice.
+- 分數只是練習用的粗略估計，不代表任何正式測驗成績。 Scores are rough practice estimates only.
 - 聽力音質取決於裝置語音與已內建的固定配音。
 - 作答進度與紀錄存在瀏覽器 localStorage（換瀏覽器／清除資料會消失）。
 - GitHub 的 `main` 是唯一正式來源。其他副本請先拉取再改。

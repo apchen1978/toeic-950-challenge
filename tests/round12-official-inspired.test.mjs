@@ -37,7 +37,7 @@ test('score bands give strengths, gaps, and next steps at the requested cut poin
       assert.ok(band?.strength && band?.gap && band?.next, `${section} ${score}`);
     }
   }
-  assert.match(appSource, /正式 TOEIC 會依試卷難度等化/);
+  assert.match(appSource, /真實測驗會依難度等化/);
   assert.match(appSource, /沒有通過或不通過/);
 });
 
