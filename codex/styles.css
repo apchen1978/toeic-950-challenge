@@ -1115,3 +1115,145 @@ body {
     flex: 1 1 auto;
   }
 }
+
+
+/* ===== 5-Minute Meeting Survival Kit + My Phrasebook ===== */
+#nav-meeting {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 30px;
+}
+#nav-meeting::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-accent) 0%, var(--brand) 65%, transparent 100%);
+}
+#nav-meeting h2 {
+  font-size: 1.55rem;
+  letter-spacing: -0.025em;
+  margin: 4px 0 10px;
+}
+#nav-meeting p:not(.section-kicker) {
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 58ch;
+  margin-bottom: 18px;
+}
+.mk-stage h1 {
+  margin: 4px 0 6px;
+  font-size: clamp(1.4rem, 3.2vw, 1.85rem);
+}
+.mk-lead {
+  margin: 0 0 16px;
+  line-height: 1.65;
+}
+.mk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.mk-tab {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.mk-tab:hover:not(.is-active) {
+  border-color: var(--brand);
+}
+.mk-tab.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}
+.mk-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+.mk-item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: var(--bg);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.mk-item.is-saved {
+  border-color: rgba(201, 162, 74, 0.6);
+  border-left: 3px solid var(--gold-accent);
+}
+.mk-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.mk-star.is-on {
+  border-color: var(--gold-accent);
+  color: var(--gold-deep);
+  background: rgba(201, 162, 74, 0.16);
+}
+.mk-en {
+  margin: 0 0 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.mk-zh {
+  margin: 0 0 12px;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+.mk-item-actions {
+  gap: 8px;
+}
+.mk-empty {
+  text-align: center;
+  padding: 28px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  .mk-star.is-on {
+    color: #f6e3a1;
+    background: rgba(212, 175, 55, 0.22);
+  }
+}
+@media (max-width: 640px) {
+  #nav-meeting {
+    padding: 20px 18px;
+  }
+  #nav-meeting h2 {
+    font-size: 1.32rem;
+  }
+  .mk-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 10px;
+  }
+  .mk-tabs::-webkit-scrollbar { display: none; }
+  .mk-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}

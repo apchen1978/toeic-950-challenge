@@ -28,6 +28,7 @@ import { pickEveStudy, eveStudyMinutes, EVE_STUDY_NOTE, EVE_DAY_TIPS, pickReadin
 import { ZH } from "./eve-zh.js";
 import { renderSpeakWrite, renderSwItem, swAction } from "./sw-view.js";
 import { renderToneCalibration, toneAction } from "./tone-view.js";
+import { loadSavedPhraseIds, meetingAction, renderMeetingKit } from "./meeting-view.js";
 import { portfolioHtml } from "./portfolio-view.js";
 import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } from "./ultimate.js";
 
@@ -481,7 +482,7 @@ function todayStrip(wrongDue, history) {
     <div class="today-start">${go("part5-fast-15", "Part 5 加速 15 題（字彙＋文法）", true)}<button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button>${go("part6-8", "Part 6 專練 8 題")}<button type="button" class="btn" data-action="speed-start">快速反應 10 題</button>${go("part7-12", "Part 7 專練 12 題")}${go("mini-listen-15", "聽力快練 15 題")}</div></section>`;
 }
 
-const HOME_NAV = [["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-tone", "語氣"], ["nav-review", "複習"], ["nav-more", "更多"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
+const HOME_NAV = [["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-tone", "語氣"], ["nav-meeting", "會議"], ["nav-review", "複習"], ["nav-more", "更多"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
 const HOME_NAV_EXTRA = new Set(["nav-grammar", "nav-practice"]);
 
 // 考前重點模式：收起文法、聽力小課程與分項練習。沒設定過時，考前 14 天內自動開啟；手動切換後以使用者的選擇為準。
@@ -770,6 +771,16 @@ function renderHome() {
       <h2 id="tone-title">Say It Better：外商職場高情商英文</h2>
       <p class="muted">8 個真實跨國情境（催簽核、拒交期、會議反對、通報延誤、談範圍邊界）。對照「太直白／過度客套／Well Said 專業版」，練出不卑不亢的商務語氣，並一鍵複製關鍵句型。</p>
       <button class="btn primary" data-action="tone-open">開始語氣光譜（8 情境）</button>
+    </section>
+
+    <section class="card mk-card" id="nav-meeting" aria-labelledby="mk-title">
+      <p class="section-kicker">MEETING SURVIVAL KIT · 5 分鐘會議急救包</p>
+      <h2 id="mk-title">跨國會議即時句庫 ＋ 我的常用句庫</h2>
+      <p class="muted">開英文 Teams / Zoom 前 3 分鐘速覽：涵蓋開場、禮貌插話、聽不懂求確認、爭取思考時間、委婉反對與會後收尾 24 句；支援一鍵朗讀、複製與星號收藏（本機離線保存）。</p>
+      <div class="row">
+        <button class="btn primary" data-action="mk-open">開啟會議急救包（24 句）</button>
+        <button class="btn" data-action="mk-saved">★ 我的常用句庫（${loadSavedPhraseIds(store).size}）</button>
+      </div>
     </section>
     ${EXAM_PREP_UI ? preExamCard() : ""}
 
@@ -2218,6 +2229,9 @@ app.addEventListener("click", (e) => {
     case "sw-timer": case "sw-speak": case "sw-stop": swAction(d.action, d); break;
     case "tone-open": stopTimer(); audio.stop(); renderToneCalibration(app, true); break;
     case "tone-pick": case "tone-next": case "tone-prev": case "tone-reset": case "tone-copy": toneAction(app, d.action, d, t); break;
+    case "mk-open": stopTimer(); audio.stop(); renderMeetingKit(app, store, "all"); break;
+    case "mk-saved": stopTimer(); audio.stop(); renderMeetingKit(app, store, "saved"); break;
+    case "mk-tab": case "mk-star": case "mk-copy": case "mk-speak": meetingAction(app, store, d.action, d, t); break;
     case "reading-skim": renderLessons(); setTimeout(() => document.getElementById("reading-skim")?.scrollIntoView(), 80); break;
     case "skim-jump": document.getElementById("reading-skim")?.scrollIntoView(); break;
     case "eve-pick": evePick(d); break;
