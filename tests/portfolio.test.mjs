@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { POSITIONING, MODULES, ABOUT, CREDENTIALS, CONTACT } from "../codex/js/portfolio.js";
+import { POSITIONING, MODULES, ABOUT, CREDENTIALS, CONTACT, LINKS, AXES } from "../codex/js/portfolio.js";
 import { portfolioHtml } from "../codex/js/portfolio-view.js";
 import { SW_WRITING, SW_SPEAKING } from "../codex/js/speak-write.js";
 import { LESSONS } from "../codex/js/listening-lessons.js";
@@ -38,13 +38,23 @@ test("practice materials point at things that exist on the site", () => {
   assert.ok(LESSONS.length > 20, "the listening lessons exist");
 });
 
+test("the page presents Trade, English and AI side by side", () => {
+  assert.deepEqual(AXES.map((a) => a.en), ["Trade", "English", "AI"]);
+  for (const axis of AXES) assert.ok(en.test(axis.noteEn) && zh.test(axis.noteZh), axis.en);
+  const html = portfolioHtml();
+  assert.ok(html.includes("Trade × English × AI") && html.includes("standing next to the trade part"));
+});
+
 test("personal details stay empty until Paul fills them in, and the page never invents credentials", () => {
   assert.equal(ABOUT.en + ABOUT.zh, "");
   assert.deepEqual(CREDENTIALS, []);
   assert.equal(CONTACT.href, "");
   const html = portfolioHtml();
   assert.ok(!html.includes("About 關於 Paul") && !html.includes("Credentials 資歷") && !html.includes("Contact 聯絡"), "empty sections are hidden");
-  assert.ok(html.includes("Course outline") && MODULES.every((m) => html.includes(m.title)));
+  assert.ok(html.includes("Learning map") && MODULES.every((m) => html.includes(m.title)));
+  assert.deepEqual(LINKS, []);
+  assert.ok(!html.includes("Links 連結"), "empty links are hidden");
+  assert.ok(!/teach|tutor|hire|rates?|price/i.test(html.replace(/Sample session/g, "")), "the page does not sound like a teaching service");
   assert.ok(!/TOEIC|多益|\bETS\b/.test(html), "no exam brand on the teaching page");
 });
 
