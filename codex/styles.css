@@ -903,3 +903,215 @@ body {
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
   }
 }
+
+
+/* ===== Tone Calibration ("Say It Better") Module ===== */
+#nav-tone {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 30px;
+}
+#nav-tone::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-accent) 0%, var(--brand) 65%, transparent 100%);
+}
+#nav-tone h2 {
+  font-size: 1.55rem;
+  letter-spacing: -0.025em;
+  margin: 4px 0 10px;
+}
+#nav-tone p:not(.section-kicker) {
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 58ch;
+  margin-bottom: 18px;
+}
+.tone-stage h1 {
+  margin: 4px 0 4px;
+  font-size: clamp(1.35rem, 3.2vw, 1.8rem);
+}
+.tone-subtitle {
+  margin: 0 0 16px;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.tone-progress {
+  height: 6px;
+  margin-bottom: 18px;
+}
+.tone-brief {
+  border-left: 3px solid var(--gold-accent);
+  background: var(--sel);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  margin: 0 0 18px;
+}
+.tone-brief-zh {
+  margin: 0 0 4px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+.tone-brief-en {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.tone-opts {
+  gap: 12px;
+  margin-top: 12px;
+}
+.tone-opt {
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: 12px;
+}
+.tone-opt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.tone-en {
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+.tone-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.tone-badge-wellSaid {
+  background: rgba(23, 103, 79, 0.14);
+  color: var(--ok);
+  border: 1px solid rgba(23, 103, 79, 0.35);
+}
+.tone-badge-blunt {
+  background: rgba(163, 50, 43, 0.12);
+  color: var(--bad);
+  border: 1px solid rgba(163, 50, 43, 0.32);
+}
+.tone-badge-hedgy {
+  background: rgba(180, 83, 9, 0.12);
+  color: var(--warn);
+  border: 1px solid rgba(180, 83, 9, 0.32);
+}
+.tone-opt.tone-best {
+  border-color: var(--ok);
+  background: rgba(23, 103, 79, 0.05);
+}
+.tone-opt.tone-miss {
+  border-color: var(--bad);
+  background: rgba(163, 50, 43, 0.04);
+}
+.tone-opt.tone-dim {
+  opacity: 0.88;
+}
+.tone-verdict {
+  margin: 4px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.tone-verdict-en {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.tone-hint {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+}
+.tone-insight {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 162, 74, 0.45);
+  background: linear-gradient(180deg, rgba(201, 162, 74, 0.1), rgba(201, 162, 74, 0.02));
+}
+.tone-phrase-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 6px 0 10px;
+}
+.tone-key-phrase {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  flex: 1 1 260px;
+}
+.tone-takeaway {
+  margin: 0 0 4px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.65;
+}
+.tone-takeaway-en {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.tone-actions {
+  margin-top: 20px;
+  justify-content: space-between;
+}
+.tone-summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  gap: 14px;
+}
+.tone-summary-item {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold-accent);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: var(--bg);
+}
+.tone-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.tone-summary-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+.tone-summary-item .tone-key-phrase {
+  margin-bottom: 6px;
+}
+.tone-summary-item p.muted {
+  margin: 0;
+  font-size: 0.9rem;
+}
+@media (max-width: 640px) {
+  #nav-tone {
+    padding: 20px 18px;
+  }
+  #nav-tone h2 {
+    font-size: 1.32rem;
+  }
+  .tone-actions .btn {
+    flex: 1 1 auto;
+  }
+}
