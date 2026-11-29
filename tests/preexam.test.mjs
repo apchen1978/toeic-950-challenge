@@ -42,7 +42,7 @@ test("there are ten traps covering listening, grammar and Part 7, plus pacing, r
 });
 
 test("the home page opens with the Daily Pick; exam-prep blocks are behind a flag and the long mocks are folded away (Paul, 2026-11-29)", () => {
-  assert.ok(app.includes('["nav-ult", "今日精選"], ["nav-sw", "說與寫"], ["nav-review", "複習"], ["nav-more", "更多練習"]'));
+  assert.ok(app.includes('["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-review", "複習"], ["nav-more", "更多"]'));
   assert.ok(app.includes('["nav-practice", "練習"], ["nav-mock", "整套"]];'));
   assert.ok(app.includes("const EXAM_PREP_UI = false;"), "exam prep UI is switched off");
   assert.ok(app.includes("EXAM_PREP_UI ? preExamCard()") && app.includes("EXAM_PREP_UI ? examPrepBlocks()") && app.includes("EXAM_PREP_UI ? examInfoFolds()"), "exam prep blocks are guarded by the flag");
