@@ -480,7 +480,7 @@ function todayStrip(wrongDue, history) {
     <div class="today-start">${go("part5-fast-15", "Part 5 加速 15 題（字彙＋文法）", true)}<button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button>${go("part6-8", "Part 6 專練 8 題")}<button type="button" class="btn" data-action="speed-start">快速反應 10 題</button>${go("part7-12", "Part 7 專練 12 題")}${go("mini-listen-15", "聽力快練 15 題")}</div></section>`;
 }
 
-const HOME_NAV = [["nav-ult", "今日精選"], ["nav-sw", "說與寫"], ["nav-review", "複習"], ["nav-more", "更多練習"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
+const HOME_NAV = [["nav-ult", "精選"], ["nav-sw", "說與寫"], ["nav-review", "複習"], ["nav-more", "更多"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
 const HOME_NAV_EXTRA = new Set(["nav-grammar", "nav-practice"]);
 
 // 考前重點模式：收起文法、聽力小課程與分項練習。沒設定過時，考前 14 天內自動開啟；手動切換後以使用者的選擇為準。
@@ -742,7 +742,7 @@ function renderHome() {
   app.innerHTML = `
     <header class="home-header">
       <p class="home-eyebrow">BUSINESS ENGLISH <span aria-hidden="true">/</span> LISTENING &amp; READING</p>
-      <h1>Well Said<br><span>Biz English</span></h1>
+      <h1><span class="brand-gold">Well Said</span><span class="brand-sub">Biz English</span></h1>
       <p class="home-intro">跟 Paul 一起練商務英文：四種口音的聽力，加上商務文章閱讀。<span class="home-intro-more">每天一點點：聽懂、讀懂，再說得漂亮。</span></p>
       <p class="home-collab"><b>Paul × AI</b> 一起學 · <button type="button" class="linkish" data-action="portfolio">關於這個作品 About</button></p>
     </header>
@@ -751,8 +751,8 @@ function renderHome() {
     ${session ? resumeCard() : ''}
     <section class="card eve-card ult-card" id="nav-ult" aria-labelledby="ult-title">
       <p class="section-kicker">DAILY PICK · 今日精選</p>
-      <h2 id="ult-title">今日精選 ${ultimateMinutes()} 分鐘：聽、讀、中英對照</h2>
-      <p class="muted">美、英、加、澳四種口音的聽力，加上商務郵件、公告與文章的閱讀，各挑最值得看的內容；英文在上、中文在下，選一個答案立刻看到對錯與解析。不計分、不計時，累了就停。</p>
+      <h2 id="ult-title">今日精選 ${ultimateMinutes()} 分鐘</h2>
+      <p class="muted">聽美、英、加、澳四種口音，讀商務郵件、公告與文章，各挑最值得看的內容。中英對照：英文在上、中文在下，選一個答案立刻看到對錯與解析。不計分、不計時，累了就停。</p>
       <button class="btn primary" data-action="ultimate">開始今日精選（約 ${ultimateMinutes()} 分鐘）</button>
     </section>
 
