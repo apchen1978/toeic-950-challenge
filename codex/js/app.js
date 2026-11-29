@@ -26,6 +26,7 @@ import { COLLOCATIONS, PARAPHRASES, EMAIL_PHRASES, clozeOf } from "./phrases.js"
 import { audioEntries, countCached, downloadAll, formatMB } from "./offline.js";
 import { pickEveStudy, eveStudyMinutes, EVE_STUDY_NOTE, EVE_DAY_TIPS, pickReadingSkim } from "./eve-study.js";
 import { ZH } from "./eve-zh.js";
+import { renderSpeakWrite, renderSwItem, swAction } from "./sw-view.js";
 import { ULT_INTRO_EN, ULT_INTRO_ZH, ULT_DAY_TIPS, ULT_PARTS, ultimateMinutes } from "./ultimate.js";
 
 const EXAM_DATE = "2026-11-29";
@@ -75,6 +76,7 @@ const KEY_PLAN_DONE = `${STORAGE_PREFIX}.plan-done.v1`;
 const KEY_PART_GUIDE = `${STORAGE_PREFIX}.part-guide-seen.v1`;
 const KEY_TYPE_MODE = `${STORAGE_PREFIX}.type-mode.v1`;
 const KEY_PAPER_PREVIEW = `${STORAGE_PREFIX}.paper-preview.v1`;
+const KEY_SW_DRAFTS = `${STORAGE_PREFIX}.sw-drafts.v1`;
 const KEY_NOT_RECENT = `${STORAGE_PREFIX}.not-recent.v1`;
 const KEY_GRAMMAR = `${STORAGE_PREFIX}.grammar.v1`;
 const GRAMMAR_QUIZ = GRAMMAR.flatMap((topic) => topic.quiz.map((item, qi) => ({ topic, item, qi })));
@@ -477,7 +479,7 @@ function todayStrip(wrongDue, history) {
     <div class="today-start">${go("part5-fast-15", "Part 5 加速 15 題（字彙＋文法）", true)}<button type="button" class="btn" data-action="grammar-drill">練 5 題文法</button>${go("part6-8", "Part 6 專練 8 題")}<button type="button" class="btn" data-action="speed-start">快速反應 10 題</button>${go("part7-12", "Part 7 專練 12 題")}${go("mini-listen-15", "聽力快練 15 題")}</div></section>`;
 }
 
-const HOME_NAV = [["nav-ult", "今日精選"], ["nav-review", "複習"], ["nav-more", "更多練習"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
+const HOME_NAV = [["nav-ult", "今日精選"], ["nav-sw", "說與寫"], ["nav-review", "複習"], ["nav-more", "更多練習"], ["nav-phrases", "片語"], ["nav-grammar", "文法"], ["nav-practice", "練習"], ["nav-mock", "整套"]];
 const HOME_NAV_EXTRA = new Set(["nav-grammar", "nav-practice"]);
 
 // 考前重點模式：收起文法、聽力小課程與分項練習。沒設定過時，考前 14 天內自動開啟；手動切換後以使用者的選擇為準。
@@ -754,6 +756,12 @@ function renderHome() {
     </section>
 
 
+    <section class="card sw-card" id="nav-sw" aria-labelledby="sw-title">
+      <p class="section-kicker">SPEAK &amp; WRITE · 說與寫</p>
+      <h2 id="sw-title">商務說與寫：email、意見短文、口說錄音</h2>
+      <p class="muted">練真實的職場訊息：回覆客戶 email、寫意見短文、30–60 秒口說。有計時、錄音回放、參考範例（中英對照）和自評清單；草稿與錄音只留在這台裝置。</p>
+      <button class="btn primary" data-action="sw-open">開始說與寫</button>
+    </section>
     ${EXAM_PREP_UI ? preExamCard() : ""}
 
     ${todayStrip(dueQuestions.length, history)}
@@ -2195,6 +2203,9 @@ app.addEventListener("click", (e) => {
     case "lessons": renderLessons(); break;
     case "eve-study": renderEveStudy(); break;
     case "ultimate": renderUltimate(); break;
+    case "sw-open": renderSpeakWrite(app, store, KEY_SW_DRAFTS); break;
+    case "sw-item": renderSwItem(app, store, KEY_SW_DRAFTS, d.id); break;
+    case "sw-timer": case "sw-speak": case "sw-stop": swAction(d.action, d); break;
     case "reading-skim": renderLessons(); setTimeout(() => document.getElementById("reading-skim")?.scrollIntoView(), 80); break;
     case "skim-jump": document.getElementById("reading-skim")?.scrollIntoView(); break;
     case "eve-pick": evePick(d); break;
