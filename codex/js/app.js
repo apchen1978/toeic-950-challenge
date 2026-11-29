@@ -744,7 +744,7 @@ function renderHome() {
       <p class="home-eyebrow">BUSINESS ENGLISH <span aria-hidden="true">/</span> LISTENING &amp; READING</p>
       <h1>Well Said<br><span>Biz English</span></h1>
       <p class="home-intro">跟 Paul 一起練商務英文：四種口音的聽力，加上商務文章閱讀。<span class="home-intro-more">每天一點點：聽懂、讀懂，再說得漂亮。</span></p>
-      <p class="home-collab"><b>Paul × AI</b> 一起學 · <button type="button" class="linkish" data-action="portfolio">教學介紹 Teaching</button></p>
+      <p class="home-collab"><b>Paul × AI</b> 一起學 · <button type="button" class="linkish" data-action="portfolio">關於這個作品 About</button></p>
     </header>
     ${homeNav(dueQuestions.length, focus)}
     ${focusBar(focus)}

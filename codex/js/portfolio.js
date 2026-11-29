@@ -1,17 +1,25 @@
-// 教學作品集（成人商務英文）：定位、教學方式、課程大綱，以及每個單元一個示範課。中英對照。
-// 下面的 ABOUT、CREDENTIALS、CONTACT 先留空：Paul 自己填寫後才會顯示在頁面上（不會有編造的經歷）。
+// 關於這個作品（Well Said · Biz English）：它是「貿易 × 英文 × AI」主軸裡的英文這一塊，給所有想學英文的人一起學。
+// 內容：定位、三個主軸、學習方式、學習地圖（8 個單元，各有一堂示範課）。中英對照。
+// ABOUT、CREDENTIALS、CONTACT、LINKS 先留空：Paul 自己填寫後才會顯示（不會有編造的經歷或連結）。
 
 export const ABOUT = { en: "", zh: "" };
 export const CREDENTIALS = [];
 export const CONTACT = { label: "", href: "" };
+export const LINKS = [];   // 例如 { label: "Paul's Tradecraft", href: "https://…" }，填了才會顯示
+
+export const AXES = [
+  { en: "Trade", zh: "貿易", noteEn: "Real trade and business situations are the raw material for everything here.", noteZh: "真實的貿易與商務情境，是這裡所有內容的素材。" },
+  { en: "English", zh: "英文", noteEn: "Well Said is the English pillar: clear, practical, and aware of different accents.", noteZh: "Well Said 是英文這一根支柱：清楚、實用，也聽得懂不同口音。" },
+  { en: "AI", zh: "AI", noteEn: "AI helps draft, translate and check the material; Paul decides the direction and the taste.", noteZh: "AI 協助起草、翻譯與檢查內容；方向與品味由 Paul 決定。" }
+];
 
 export const POSITIONING = {
-  titleEn: "Business English for working adults",
-  titleZh: "給上班族的商務英文",
-  taglineEn: "Learn English you can use at work tomorrow: emails, meetings, calls, presentations and business reading.",
-  taglineZh: "學明天上班就用得到的英文：email、會議、電話、簡報，和商務文章閱讀。",
-  forWhoEn: "Working adults who read English well but hesitate when they speak or write at work.",
-  forWhoZh: "英文讀得懂，但在工作上開口說或動筆寫時會猶豫的上班族。",
+  titleEn: "Business English, learned together",
+  titleZh: "一起學的商務英文",
+  taglineEn: "A shared learning space for anyone who wants English that works in business: listen to four accents, read real business texts, then speak and write.",
+  taglineZh: "給所有想學「用得上的英文」的人：聽四種口音、讀真實的商務文章，再開口說、動筆寫。",
+  forWhoEn: "Anyone learning English, especially for business and trade — students, professionals and curious learners.",
+  forWhoZh: "任何想學英文的人，特別是商務與貿易相關：學生、上班族，或只是好奇的學習者。",
   pillars: [
     { en: "Listen: four accents", zh: "聽：四種口音", noteEn: "American, British, Canadian and Australian speakers, so real meetings are less of a surprise.", noteZh: "美、英、加、澳四種口音，讓真實會議不再讓人措手不及。" },
     { en: "Read: business texts", zh: "讀：商務文章", noteEn: "Emails, notices, schedules and short articles, with Chinese support when needed.", noteZh: "email、公告、行程表與短文，需要時有中文輔助。" },
