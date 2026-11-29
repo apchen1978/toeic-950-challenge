@@ -529,3 +529,10 @@ details.card-more > summary:hover, details.fold > summary:hover { opacity: .85; 
 .sw-checklist { list-style: none; padding: 0; margin: 6px 0; }
 .sw-checklist li { margin: 8px 0; }
 .sw-model summary { cursor: pointer; font-weight: 700; margin: 10px 0; }
+
+.port-steps { padding-left: 20px; }
+.port-steps li { margin: 8px 0; }
+.port-pillars { padding-left: 18px; }
+.port-pillars li { margin: 10px 0; }
+.port-materials { margin-bottom: 4px; }
+.port-material { text-align: left; white-space: normal; }
