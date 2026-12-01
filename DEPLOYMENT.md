@@ -6,8 +6,8 @@ The only live app is `codex/`. The repository root `index.html` redirects visito
 
 ## 網址
 
-- 正式站：<https://apchen1978.github.io/toeic-950-challenge/> → `codex/`
-- 練習頁：<https://apchen1978.github.io/toeic-950-challenge/codex/>
+- 正式站：<https://apchen1978.github.io/well-said/> → `codex/`
+- 練習頁：<https://apchen1978.github.io/well-said/codex/>
 - 已加到主畫面的 PWA 仍從 `codex/manifest.webmanifest` 開啟（`start_url` 與 `scope` 都是 `./`）。根目錄轉址不會改掉這個範圍，也不要在根目錄註冊 service worker。
 
 ## 電腦、手機、公開網站
@@ -15,7 +15,7 @@ The only live app is `codex/`. The repository root `index.html` redirects visito
 三個入口用的是同一份 `codex/` 程式，但網址不同，瀏覽器紀錄不會混在一起。
 
 - **家裡的電腦：** 在 git 克隆的資料夾雙擊 `start-toeic.cmd`。它會在安全時快轉 `main`，再把 `codex/` 當成網站根目錄，開在 `http://127.0.0.1:4190/`。路徑是 `/`，不是 `/codex/`，所以這台電腦上的作答紀錄鍵仍是 `toeic950`，與舊的非 git 資料夾相同。請改用這份 git 克隆，不要再維持另一份桌面複本。
-- **手機 PWA 與公開網站：** <https://apchen1978.github.io/toeic-950-challenge/codex/> 。加到主畫面後，範圍仍是 `codex/`。
+- **手機 PWA 與公開網站：** <https://apchen1978.github.io/well-said/codex/> 。加到主畫面後，範圍仍是 `codex/`。
 - **電腦旁邊的手機，暫時看同一份檔案：** 雙擊 `start-phone.cmd`。它綁在區網並印出 Wi-Fi 網址，例如 `http://192.168.1.20:4190/`。這只是區域網路預覽，不是已安裝的 PWA。
 
 The PC launcher is `start-toeic.cmd`. The installed phone PWA and the public site are GitHub Pages at `/codex/`. `start-phone.cmd` is only a same-Wi-Fi preview.
