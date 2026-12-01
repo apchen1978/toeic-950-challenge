@@ -883,6 +883,7 @@ function renderHome() {
         </article>
       </div>
       <div class="reading-full-sets">
+        <div class="reading-full-set"><div class="rf-info"><h3>貿易閱讀 · 8 篇 24 題</h3><p class="muted">約 20 分鐘 · 報價單、裝箱單、出貨通知、品質更新、倉庫備忘、退貨政策、樣品往返信、交期觀點</p>${listeningFullLast(history, "trade-reading-8")}</div><div class="rf-actions"><button class="btn primary" data-action="start-form" data-form="trade-reading-8">開始貿易閱讀</button></div></div>
         <div class="reading-full-set"><div class="rf-info"><h3>NOT 題專練 · 10 題</h3><p class="muted">約 12 分鐘 · Part 7 · 「哪一項不是……」要逐項核對，最花時間，先把做法練熟</p></div><div class="rf-actions"><button class="btn primary" data-action="start-not">開始 NOT 題練習</button></div></div>
       </div>
       <details class="card-more"><summary>題型與時間說明</summary>
