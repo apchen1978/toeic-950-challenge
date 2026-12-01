@@ -20,13 +20,20 @@ function stopAll() {
   if (stream) { stream.getTracks().forEach((track) => track.stop()); stream = null; }
 }
 
+const TRADE_HEAD = '<li class="sw-group"><h3>Trade English 貿易英文 <span class="muted">· 詢價、報價、付款、出貨、客訴</span></h3></li>';
+function withTradeHead(items, render) {
+  const general = items.filter((item) => item.group !== "trade").map(render).join("");
+  const trade = items.filter((item) => item.group === "trade").map(render).join("");
+  return trade ? `${general}${TRADE_HEAD}${trade}` : general;
+}
+
 export function swListHtml(drafts) {
-  const writing = SW_WRITING.map((item) => {
+  const writing = withTradeHead(SW_WRITING, (item) => {
     const draft = drafts?.[item.id];
     const badge = draft ? ` <span class="muted">· 已有草稿（${wordCount(draft)} 字）</span>` : "";
     return `<li><button type="button" class="btn sw-item-btn" data-action="sw-item" data-id="${esc(item.id)}"><b>${esc(item.title)}</b><span class="zh-opt" lang="zh-Hant">${esc(item.titleZh)} · ${item.kind === "essay" ? "短文" : "email"} · 約 ${item.minutes} 分${badge}</span></button></li>`;
-  }).join("");
-  const speaking = SW_SPEAKING.map((item) => `<li><button type="button" class="btn sw-item-btn" data-action="sw-item" data-id="${esc(item.id)}"><b>${esc(item.title)}</b><span class="zh-opt" lang="zh-Hant">${esc(item.titleZh)} · 準備 ${item.prepSec} 秒、說 ${item.speakSec} 秒</span></button></li>`).join("");
+  });
+  const speaking = withTradeHead(SW_SPEAKING, (item) => `<li><button type="button" class="btn sw-item-btn" data-action="sw-item" data-id="${esc(item.id)}"><b>${esc(item.title)}</b><span class="zh-opt" lang="zh-Hant">${esc(item.titleZh)} · 準備 ${item.prepSec} 秒、說 ${item.speakSec} 秒</span></button></li>`);
   return `<section class="card"><p class="section-kicker">BUSINESS SPEAK &amp; WRITE · 說與寫</p><h1>商務說與寫</h1><p>${esc(SW_NOTE_EN)}</p><p class="zh-line" lang="zh-Hant">${esc(SW_NOTE_ZH)}</p><div class="row"><button class="btn" data-action="home">回首頁</button></div></section>
     <section class="card"><h2>Writing 寫作 <span class="muted">· email 與意見短文</span></h2><ul class="sw-list">${writing}</ul></section>
     <section class="card"><h2>Speaking 口說 <span class="muted">· 計時與錄音</span></h2><ul class="sw-list">${speaking}</ul></section>`;

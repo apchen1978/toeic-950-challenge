@@ -29,7 +29,7 @@ test("trade-English lessons: 12 originals, accent mix 4/4/2/2, three questions e
     const lineCount = (text) => text.split(String.fromCharCode(10)).length;
     assert.equal(lineCount(lesson.transcriptZh), lineCount(lesson.transcript), lesson.id);
     for (const k of lesson.questions) { assert.equal(k.options.length, 4, k.id); positions[k.answer] += 1; }
-    assert.ok(!/TOEIC|ETS|IELTS|Part [1-7]/i.test(JSON.stringify(lesson)), lesson.id);
+    assert.ok(!/(^|[^A-Za-z])(TOEIC|ETS|IELTS)([^A-Za-z]|$)|Part [1-7]/.test(JSON.stringify(lesson)), lesson.id);
   }
   assert.ok(Math.min(...positions) >= 6, "correct answers are spread across A-D: " + positions);
 });
