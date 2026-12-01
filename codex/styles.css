@@ -1258,3 +1258,478 @@ body {
     white-space: nowrap;
   }
 }
+
+
+/* ===== Portfolio Visual Enrichment (v148) ===== */
+.port-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 26px 22px;
+  border-top: 3px solid var(--gold-accent, #c9a24a);
+  background:
+    radial-gradient(36rem 20rem at 100% 0%, rgba(201, 162, 74, 0.10), transparent 65%),
+    radial-gradient(28rem 18rem at 0% 100%, rgba(24, 75, 92, 0.06), transparent 65%),
+    var(--card);
+}
+.port-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.port-hero-copy h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.2rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+  margin: 4px 0 4px;
+}
+.port-hero-zh {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--gold-deep, #85651d);
+}
+.port-hero-lead {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.port-forwho {
+  margin: 14px 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(24, 75, 92, 0.05);
+  border-left: 3px solid var(--brand);
+}
+.port-forwho b {
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.port-forwho p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+.port-cover {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 74, 0.35);
+  box-shadow: 0 12px 30px -16px rgba(24, 75, 92, 0.32);
+  background: #ebe6db;
+}
+.port-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.port-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.port-stat {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.port-stat b {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  color: var(--brand);
+  line-height: 1.2;
+}
+.port-stat span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Trade x English x AI three-column cards */
+.port-axes-section,
+.port-learn-section {
+  padding: 24px 24px 22px;
+}
+.port-axes-grid {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.port-axis-card {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--axis-color, var(--brand));
+  background: var(--axis-bg, var(--bg));
+}
+.port-axis-trade { --axis-color: #b4651d; --axis-bg: #fdf7ef; }
+.port-axis-english { --axis-color: #184b5c; --axis-bg: #eef5f6; box-shadow: 0 6px 20px -14px rgba(24, 75, 92, 0.35); }
+.port-axis-ai { --axis-color: #8a6a1f; --axis-bg: #faf6eb; }
+.port-axis-top,
+.port-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.port-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--axis-color, var(--skill-color, var(--brand)));
+  border: 1px solid rgba(23, 39, 46, 0.08);
+}
+.port-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.port-axis-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #f6e3a1;
+}
+.port-axis-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.port-zh-sub {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-left: 4px;
+}
+.port-axis-card p {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.port-axes-note {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--bg);
+  border-left: 3px solid var(--gold-accent, #c9a24a);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Four skills 2x2 grid */
+.port-pillars-grid {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.port-pillar-card {
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--skill-color, var(--brand));
+  background: var(--skill-bg, var(--bg));
+}
+.port-skill-listen { --skill-color: #184b5c; --skill-bg: #eff6f7; }
+.port-skill-read { --skill-color: #1f6e58; --skill-bg: #eef7f3; }
+.port-skill-speak { --skill-color: #b4651d; --skill-bg: #fdf6ee; }
+.port-skill-write { --skill-color: #384e77; --skill-bg: #f1f4fa; }
+.port-pillar-card h3 {
+  margin: 0 0 2px;
+  font-size: 1.02rem;
+  color: var(--skill-color, var(--ink));
+}
+.port-pillar-zh {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.port-pillar-card p {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.port-accent-chips {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.port-accent-chips span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(24, 75, 92, 0.12);
+  color: #184b5c;
+}
+
+/* Learning map banner card */
+.port-map-card {
+  padding: 0;
+  overflow: hidden;
+}
+.port-banner {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  background: #ebe6db;
+}
+.port-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 230px;
+  object-fit: cover;
+}
+.port-map-copy {
+  padding: 20px 24px 22px;
+}
+.port-map-copy h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.port-count-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(201, 162, 74, 0.18);
+  color: var(--gold-deep, #85651d);
+}
+
+/* Unit accordions */
+.port-module {
+  padding: 0;
+  overflow: hidden;
+}
+.port-module-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  list-style: none;
+}
+.port-module-head::-webkit-details-marker { display: none; }
+.port-module[open] .port-module-head {
+  border-bottom: 1px solid var(--line);
+  background: rgba(244, 242, 236, 0.55);
+}
+.port-module-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.port-unit-num {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 0.9rem Georgia, "Times New Roman", serif;
+  background: var(--brand);
+  color: #f6e3a1;
+}
+.port-module-title h3 {
+  margin: 0 0 2px;
+  font-size: 1.02rem;
+}
+.port-skill-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+.port-chip {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--skill-bg, var(--sel));
+  color: var(--skill-color, var(--brand));
+  border: 1px solid rgba(23, 39, 46, 0.08);
+}
+.port-module-body {
+  padding: 18px 20px 20px;
+}
+.port-goal {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #faf7ef;
+  border-left: 3px solid var(--gold-accent, #c9a24a);
+  margin-bottom: 16px;
+}
+.port-goal b {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold-deep, #85651d);
+  margin-bottom: 4px;
+}
+.port-goal p { margin: 0; }
+.port-session-head h4 {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+}
+.port-timeline {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.port-seg {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  padding: 5px 4px;
+  white-space: nowrap;
+}
+.port-seg-1 { background: #184b5c; }
+.port-seg-2 { background: #296b75; }
+.port-seg-3 { background: #b4651d; }
+.port-seg-4 { background: #1f6e58; }
+.port-seg-5 { background: #8a6a1f; }
+.port-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 8px;
+}
+.port-steps li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.port-min {
+  display: inline-block;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(24, 75, 92, 0.10);
+  color: var(--brand);
+}
+.port-step-body {
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+.port-materials-box {
+  margin: 14px 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(24, 75, 92, 0.045);
+  border: 1px dashed rgba(24, 75, 92, 0.25);
+}
+.port-materials {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  color: var(--brand);
+}
+.port-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.port-foot-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.port-foot-card b {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.port-foot-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+@media (prefers-color-scheme: dark) {
+  .port-hero {
+    background:
+      radial-gradient(36rem 20rem at 100% 0%, rgba(212, 175, 55, 0.14), transparent 65%),
+      radial-gradient(28rem 18rem at 0% 100%, rgba(108, 180, 195, 0.10), transparent 65%),
+      var(--card);
+  }
+  .port-hero-zh { color: #e2c168; }
+  .port-axis-trade { --axis-color: #f0a860; --axis-bg: rgba(180, 101, 29, 0.14); }
+  .port-axis-english { --axis-color: #7cc6d6; --axis-bg: rgba(24, 75, 92, 0.28); }
+  .port-axis-ai { --axis-color: #e2c168; --axis-bg: rgba(201, 162, 74, 0.14); }
+  .port-skill-listen { --skill-color: #7cc6d6; --skill-bg: rgba(24, 75, 92, 0.24); }
+  .port-skill-read { --skill-color: #6cd4b0; --skill-bg: rgba(31, 110, 88, 0.22); }
+  .port-skill-speak { --skill-color: #f0a860; --skill-bg: rgba(180, 101, 29, 0.20); }
+  .port-skill-write { --skill-color: #9cb8f0; --skill-bg: rgba(56, 78, 119, 0.26); }
+  .port-icon { background: rgba(17, 21, 28, 0.65); border-color: rgba(255, 255, 255, 0.10); }
+  .port-accent-chips span { background: rgba(124, 198, 214, 0.18); color: #b9e5ef; }
+  .port-goal { background: rgba(201, 162, 74, 0.12); }
+  .port-goal b { color: #e2c168; }
+  .port-count-pill { color: #f2dc8f; }
+  .port-module[open] .port-module-head { background: rgba(255, 255, 255, 0.03); }
+}
+
+@media (max-width: 720px) {
+  .port-hero-grid { grid-template-columns: 1fr; gap: 18px; }
+  .port-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .port-axes-grid { grid-template-columns: 1fr; }
+  .port-pillars-grid { grid-template-columns: 1fr; }
+  .port-footer-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .port-hero { padding: 20px 18px 18px; }
+  .port-axes-section, .port-learn-section { padding: 18px; }
+  .port-map-copy { padding: 16px 18px 18px; }
+  .port-module-head { flex-direction: column; align-items: flex-start; padding: 14px 16px; }
+  .port-module-body { padding: 14px 16px 16px; }
+  .port-steps li { grid-template-columns: 1fr; gap: 6px; }
+  .port-min { width: fit-content; }
+}
