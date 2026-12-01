@@ -1770,6 +1770,25 @@
           "listening": 0,
           "reading": 18
         }
+      },
+      {
+        "id": "trade-reading-8",
+        "label": "貿易閱讀 · 8 篇 24 題（20 分鐘）",
+        "groupIds": [
+          "g-trade-r01",
+          "g-trade-r02",
+          "g-trade-r03",
+          "g-trade-r04",
+          "g-trade-r05",
+          "g-trade-r06",
+          "g-trade-r07",
+          "g-trade-r08"
+        ],
+        "durationMin": 20,
+        "timing": {
+          "listening": 0,
+          "reading": 20
+        }
       }
     ]
   },
@@ -35604,6 +35623,509 @@
           "graphic": true,
           "ability": "L4",
           "questionType": "graphic"
+        }
+      ]
+    },
+    {
+      "id": "g-trade-r01",
+      "section": "reading",
+      "part": 7,
+      "title": "Quotation or pro forma invoice?",
+      "passage": {
+        "docs": [
+          {
+            "label": "Article",
+            "text": "Buyers often receive two documents before a first shipment and are unsure how they differ. A quotation is an offer: the seller states the price, the quantity and the terms, and the buyer may accept it or not. It usually stays valid for a fixed period, such as thirty days, and it does not ask for payment.\nA pro forma invoice looks similar, but it is sent after the buyer has agreed to buy. It lists the goods, the total amount and the payment details, so the buyer can arrange the transfer. The final commercial invoice, however, is issued only when the goods are shipped.\nIf the amount on the final invoice differs from the pro forma invoice, the seller should explain the reason in writing."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "TR-PRO-1",
+          "skill": "r-purpose",
+          "prompt": "What is the main purpose of the article?",
+          "options": [
+            "To announce a change in prices",
+            "To explain how two documents differ",
+            "To ask buyers for payment",
+            "To describe how goods are shipped"
+          ],
+          "answer": 1,
+          "explanation": "The opening sentence says buyers are unsure how the two documents differ, and the rest of the article compares them.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "TR-PRO-2",
+          "skill": "r-detail",
+          "prompt": "According to the article, when is a pro forma invoice sent?",
+          "options": [
+            "When the goods are shipped",
+            "Before the seller makes an offer",
+            "Thirty days after the quotation",
+            "After the buyer has agreed to buy"
+          ],
+          "answer": 3,
+          "explanation": "The article says a pro forma invoice is sent after the buyer has agreed to buy; the final invoice comes at shipment.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "TR-PRO-3",
+          "skill": "r-vocabulary",
+          "prompt": "The word \"differs\" in the last sentence is closest in meaning to",
+          "options": [
+            "is not the same as",
+            "is added to",
+            "is sent with",
+            "is paid after"
+          ],
+          "answer": 0,
+          "explanation": "If the final amount \"differs from\" the pro forma invoice, the two amounts are not the same.",
+          "ability": "R4",
+          "questionType": "synonym"
+        }
+      ]
+    },
+    {
+      "id": "g-trade-r02",
+      "section": "reading",
+      "part": 7,
+      "title": "Packing lists: what to include and what goes wrong",
+      "passage": {
+        "docs": [
+          {
+            "label": "Guide",
+            "text": "A packing list tells everyone who handles a shipment what is inside each carton. The freight forwarder uses it to prepare documents, customs officers may use it to check the cargo, and the buyer uses it to confirm what arrived.\nA good list shows the carton number, the item description, the quantity and the gross weight of each carton. The most common mistakes are totals that do not match the invoice, cartons that are missing from the list, and descriptions that are too vague, such as \"goods\". Before sending the list, check that every number on it matches both the invoice and the physical cartons."
+          },
+          {
+            "label": "Sample packing list — Order 5521",
+            "text": "Carton 1 | Ceramic bowls | 120 pieces | 18 kg\nCarton 2 | Ceramic bowls | 120 pieces | 18 kg\nCarton 3 | Ceramic plates | 80 pieces | 16 kg\n\nInvoice quantities: bowls 250, plates 80"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "TR-PKL-1",
+          "skill": "r-detail",
+          "prompt": "According to the guide, who might use a packing list to check the cargo?",
+          "options": [
+            "The factory's accountants",
+            "The buyer's customers",
+            "Customs officers",
+            "The shipping line's drivers"
+          ],
+          "answer": 2,
+          "explanation": "The guide says customs officers may use it to check the cargo.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "TR-PKL-2",
+          "skill": "r-crossref",
+          "prompt": "What is wrong with the sample packing list?",
+          "options": [
+            "The number of bowls does not match the invoice",
+            "The plates are missing from the list",
+            "The weights are not shown",
+            "The carton numbers are repeated"
+          ],
+          "answer": 0,
+          "explanation": "Two cartons hold 240 bowls, but the invoice says 250. This is the first common mistake named in the guide: totals that do not match the invoice. Cross-reference: Guide and Sample packing list — Order 5521.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "TR-PKL-3",
+          "skill": "r-inference",
+          "prompt": "Which description would the writer probably consider a mistake?",
+          "options": [
+            "\"Ceramic bowls\"",
+            "\"Ceramic plates\"",
+            "\"Carton 3\"",
+            "\"Goods\""
+          ],
+          "answer": 3,
+          "explanation": "The guide lists descriptions that are too vague, such as \"goods\", as a common mistake.",
+          "ability": "R1",
+          "questionType": "inference"
+        }
+      ]
+    },
+    {
+      "id": "g-trade-r03",
+      "section": "reading",
+      "part": 7,
+      "title": "Shipping line notice: revised sailing",
+      "passage": {
+        "docs": [
+          {
+            "label": "Email",
+            "text": "To: All customers on the Pacific Link service\nSubject: Revised schedule for the Harbour Star\n\nDear customer,\nOwing to congestion at the previous port, the Harbour Star will now depart on March 14 instead of March 11. Cargo delivered to our terminal before March 11 will stay in the yard at no extra charge until the new departure.\nShipping documents must reach us by 12:00 on March 12, unless your cargo is classed as dangerous goods, in which case the deadline remains March 8. The estimated arrival date is now March 30 and may change.\nIf you would prefer to move to the next sailing, please contact your account manager before March 12. We will not charge a rebooking fee, although space cannot be guaranteed.\n\nCustomer Service"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "TR-SHN-1",
+          "skill": "r-purpose",
+          "prompt": "Why was the email sent?",
+          "options": [
+            "To tell customers that a sailing date has changed",
+            "To ask customers to pay storage fees",
+            "To announce a new shipping service",
+            "To confirm a rebooking"
+          ],
+          "answer": 0,
+          "explanation": "The email announces that the Harbour Star will depart on March 14 instead of March 11.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "TR-SHN-2",
+          "skill": "r-detail",
+          "prompt": "By when must a customer shipping dangerous goods send the documents?",
+          "options": [
+            "March 11",
+            "March 8",
+            "March 12",
+            "March 14"
+          ],
+          "answer": 1,
+          "explanation": "The general deadline is 12:00 on March 12, \"unless\" the cargo is dangerous goods, in which case it remains March 8.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "TR-SHN-3",
+          "skill": "r-detail",
+          "prompt": "What does the email say about cargo already at the terminal?",
+          "options": [
+            "It must be collected by March 11",
+            "It will be moved to the next sailing automatically",
+            "It can stay there until the new departure at no extra charge",
+            "It will be charged a storage fee after March 11"
+          ],
+          "answer": 2,
+          "explanation": "Cargo delivered before March 11 stays in the yard at no extra charge until the new departure.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
+    },
+    {
+      "id": "g-trade-r04",
+      "section": "reading",
+      "part": 7,
+      "title": "Supplier quality update",
+      "passage": {
+        "docs": [
+          {
+            "label": "Email",
+            "text": "To: Mei Lin\nFrom: Arjun Rao, Quality Manager, Delta Plastics\nSubject: Quality update\n\nDear Mei,\nHere is our update on the defects in the spring orders. The cracked lids were traced to a worn mould, which we replaced on April 20. We have also added a second inspection before packing.\nThe colour differences are not yet fully solved. We are testing a new pigment supplier and will report the results by May 15. The table shows the defect rate in the last three shipments.\n\nBest regards,\nArjun"
+          },
+          {
+            "label": "Defect rate by shipment",
+            "text": "Shipment | Cracked lids | Colour mismatch\nMarch 28 | 4.0% | 2.0%\nApril 15 | 3.5% | 2.2%\nMay 6 | 0.4% | 2.1%"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "TR-QUA-1",
+          "skill": "r-detail",
+          "prompt": "What caused the cracked lids?",
+          "options": [
+            "A poor pigment",
+            "Rough handling in packing",
+            "A late inspection",
+            "A worn mould"
+          ],
+          "answer": 3,
+          "explanation": "The email says the cracked lids were traced to a worn mould.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "TR-QUA-2",
+          "skill": "r-crossref",
+          "prompt": "Which statement is supported by both the email and the table?",
+          "options": [
+            "Both problems were solved by May 6",
+            "The colour problem became much worse",
+            "The cracked-lid problem improved after the mould was replaced, but the colour problem remains",
+            "The new inspection removed all defects"
+          ],
+          "answer": 2,
+          "explanation": "The mould was replaced on April 20 and the cracked-lid rate fell from 3.5% to 0.4% by May 6, while colour mismatch stayed around 2%. Cross-reference: Email and Defect rate by shipment.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "TR-QUA-3",
+          "skill": "r-detail",
+          "prompt": "What will Arjun do by May 15?",
+          "options": [
+            "Replace another mould",
+            "Report the results of a test of a new pigment supplier",
+            "Send the next shipment",
+            "Visit Mei's factory"
+          ],
+          "answer": 1,
+          "explanation": "He says they are testing a new pigment supplier and will report the results by May 15.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
+    },
+    {
+      "id": "g-trade-r05",
+      "section": "reading",
+      "part": 7,
+      "title": "Warehouse receiving rules",
+      "passage": {
+        "docs": [
+          {
+            "label": "Memo",
+            "text": "MEMO\nTo: Receiving staff\nFrom: Warehouse Manager\nDate: June 3\nSubject: New receiving rules from June 10\n\nAll incoming cartons must be checked against the purchase order before the driver leaves. If a carton is damaged, photograph it and write \"damaged\" on the delivery note before signing.\nDo not refuse a delivery without a supervisor's approval, except when the seal is broken. Shortages must be reported to purchasing by 3 p.m. on the day of delivery; for deliveries that arrive after 3 p.m., the deadline is 10 a.m. the next day.\nGoods that are not on a purchase order go to the hold area and must not be put on the shelves."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "TR-WRM-1",
+          "skill": "r-detail",
+          "prompt": "What should staff do before signing for a damaged carton?",
+          "options": [
+            "Take a photo and write \"damaged\" on the delivery note",
+            "Send it back with the driver",
+            "Put it in the hold area",
+            "Ask purchasing to approve it"
+          ],
+          "answer": 0,
+          "explanation": "The memo says to photograph the carton and write \"damaged\" on the delivery note before signing.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "TR-WRM-2",
+          "skill": "r-detail",
+          "prompt": "A delivery arrives at 4 p.m. and has a shortage. By when must purchasing be told?",
+          "options": [
+            "3 p.m. the same day",
+            "4 p.m. the same day",
+            "June 10",
+            "10 a.m. the next day"
+          ],
+          "answer": 3,
+          "explanation": "Deliveries that arrive after 3 p.m. have a deadline of 10 a.m. the next day.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "TR-WRM-3",
+          "skill": "r-inference",
+          "prompt": "In which situation may staff refuse a delivery without asking a supervisor?",
+          "options": [
+            "When a carton is dented",
+            "When goods are late",
+            "When the seal is broken",
+            "When the driver is in a hurry"
+          ],
+          "answer": 2,
+          "explanation": "Refusal needs approval \"except when the seal is broken\".",
+          "ability": "R1",
+          "questionType": "inference"
+        }
+      ]
+    },
+    {
+      "id": "g-trade-r06",
+      "section": "reading",
+      "part": 7,
+      "title": "Returns and replacements policy",
+      "passage": {
+        "docs": [
+          {
+            "label": "Policy",
+            "text": "Returns and replacements\nCustomers may report a problem within 14 days of delivery. Please include your order number and a photo of the problem when you contact us. We replace items that arrive damaged or that differ from the order, and we pay the shipping for the replacement.\nIf the item is as ordered but the customer has changed their mind, we accept the return only if it is unused and in its original packaging. In that case, the customer pays the return shipping.\nRefunds go back to the original payment method within ten working days after we receive the item. We cannot accept returns of custom-size products unless they have a fault."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "TR-RET-1",
+          "skill": "r-detail",
+          "prompt": "Who pays the shipping for a replacement of a damaged item?",
+          "options": [
+            "The customer",
+            "The company",
+            "The carrier",
+            "The customer and the company equally"
+          ],
+          "answer": 1,
+          "explanation": "The policy says the company replaces damaged items and pays the shipping for the replacement.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "TR-RET-2",
+          "skill": "r-detail",
+          "prompt": "Which customer's request would the company probably refuse?",
+          "options": [
+            "A customer who changed their mind about a custom-size table that has no fault",
+            "A customer who reports a damaged lamp on day 10",
+            "A customer who received the wrong colour",
+            "A customer who returns an unused item in its original box and pays the return shipping"
+          ],
+          "answer": 0,
+          "explanation": "Custom-size products cannot be returned unless they have a fault. The other three requests fit the policy: within 14 days and damaged, different from the order, or an unused return with the customer paying shipping.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "TR-RET-3",
+          "skill": "r-detail",
+          "prompt": "When are refunds issued?",
+          "options": [
+            "On the day the problem is reported",
+            "Within 14 days of delivery",
+            "When the replacement arrives",
+            "Within ten working days after the item is received"
+          ],
+          "answer": 3,
+          "explanation": "Refunds go back within ten working days after the company receives the item.",
+          "ability": "R2",
+          "questionType": "detail"
+        }
+      ]
+    },
+    {
+      "id": "g-trade-r07",
+      "section": "reading",
+      "part": 7,
+      "title": "Sample approval emails",
+      "passage": {
+        "docs": [
+          {
+            "label": "Email 1 — Wednesday",
+            "text": "To: Sam Ortega\nFrom: Nina Walsh\nSubject: Sample approval\n\nHi Sam,\nWe tested the sample towels. The size and weight are right, but the blue is a little darker than our colour card. Could you send a corrected sample before we place the order? We would like to decide by Friday, so please ship it by express.\nThanks,\nNina"
+          },
+          {
+            "label": "Email 2 — Wednesday",
+            "text": "To: Nina Walsh\nFrom: Sam Ortega\nSubject: Re: Sample approval\n\nHi Nina,\nThanks for the feedback. We will dye a new batch tomorrow and send the new sample by express on Thursday. It should arrive on Monday, which is after your Friday date.\nIf it helps, I can send you a photo of the new colour next to the colour card on Wednesday evening. Would that be enough for you to decide, or would you prefer to wait for the physical sample?\nBest,\nSam"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "TR-SAM-1",
+          "skill": "r-detail",
+          "prompt": "What problem did Nina find with the sample?",
+          "options": [
+            "The towels were too small",
+            "The towels were too light",
+            "The blue was darker than the colour card",
+            "The sample arrived late"
+          ],
+          "answer": 2,
+          "explanation": "Nina says the size and weight are right but the blue is a little darker than the colour card.",
+          "ability": "R2",
+          "questionType": "detail"
+        },
+        {
+          "id": "TR-SAM-2",
+          "skill": "r-crossref",
+          "prompt": "Why will the new sample not help Nina decide by Friday?",
+          "options": [
+            "It will be sent by sea",
+            "It will arrive on Monday",
+            "It will have the wrong size",
+            "It will be dyed after Friday"
+          ],
+          "answer": 1,
+          "explanation": "Nina wants to decide by Friday, but Sam says the sample will arrive on Monday, which is after her Friday date. Cross-reference: Email 1 — Wednesday and Email 2 — Wednesday.",
+          "crossRef": true,
+          "ability": "R3",
+          "questionType": "cross-document"
+        },
+        {
+          "id": "TR-SAM-3",
+          "skill": "r-inference",
+          "prompt": "What does Sam suggest so that Nina can decide sooner?",
+          "options": [
+            "Looking at a photo of the new colour next to the colour card",
+            "Cancelling the order",
+            "Using the old sample",
+            "Visiting the factory on Thursday"
+          ],
+          "answer": 0,
+          "explanation": "Sam offers to send a photo of the new colour next to the colour card on Wednesday evening.",
+          "ability": "R1",
+          "questionType": "inference"
+        }
+      ]
+    },
+    {
+      "id": "g-trade-r08",
+      "section": "reading",
+      "part": 7,
+      "title": "Why are delivery dates always late?",
+      "passage": {
+        "docs": [
+          {
+            "label": "Opinion",
+            "text": "Many buyers complain that delivery dates are always missed, and many suppliers say the dates were never realistic. Both may be partly right.\nA supplier's lead time is usually counted from the day the order is confirmed, but in practice the clock often starts later. The deposit arrives late, the buyer changes a colour, or an artwork file is approved after a week of silence. Each of these delays is minor, yet together they push the final date back.\nA second cause is that suppliers sometimes promise the shortest possible time to win the order. When the factory is busy, that promise is hard to keep.\nThe simplest fix is not a faster factory but a clearer start: agree which events start the clock, record the date when each one is completed, and give a realistic range instead of a single day."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "TR-DLY-1",
+          "skill": "r-purpose",
+          "prompt": "What is the main point of the text?",
+          "options": [
+            "Factories should hire more workers",
+            "Buyers should always pay deposits early",
+            "Suppliers should stop giving lead times",
+            "Late deliveries often come from an unclear start and over-optimistic promises"
+          ],
+          "answer": 3,
+          "explanation": "The writer names late starts and over-optimistic promises as causes, and suggests a clearer start as the fix.",
+          "ability": "R1",
+          "questionType": "main-purpose"
+        },
+        {
+          "id": "TR-DLY-2",
+          "skill": "r-inference",
+          "prompt": "What does the writer suggest about buyers' and suppliers' complaints?",
+          "options": [
+            "Buyers are always wrong",
+            "Suppliers never keep their promises",
+            "Each side may have a point",
+            "Neither side is telling the truth"
+          ],
+          "answer": 2,
+          "explanation": "\"Both may be partly right\" means each side may have a point.",
+          "ability": "R1",
+          "questionType": "inference"
+        },
+        {
+          "id": "TR-DLY-3",
+          "skill": "r-detail",
+          "prompt": "What does the writer recommend?",
+          "options": [
+            "Promising the shortest possible time",
+            "Agreeing which events start the clock and giving a realistic range",
+            "Using a faster factory",
+            "Counting lead time from the shipping date"
+          ],
+          "answer": 1,
+          "explanation": "The last paragraph recommends agreeing which events start the clock, recording dates, and giving a realistic range.",
+          "ability": "R2",
+          "questionType": "detail"
         }
       ]
     }
