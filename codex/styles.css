@@ -524,6 +524,7 @@ details.card-more > summary:hover, details.fold > summary:hover { opacity: .85; 
 .zh-opt { display: block; font-size: 0.9em; opacity: 0.85; margin-top: 2px; }
 
 .sw-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.sw-list .sw-group { margin-top: 10px; } .sw-list .sw-group h3 { margin: 0; font-size: 1.05rem; }
 .sw-item-btn { width: 100%; text-align: left; white-space: normal; }
 .sw-text { width: 100%; min-height: 220px; font: inherit; line-height: 1.55; padding: 10px; border-radius: 8px; box-sizing: border-box; }
 .sw-checklist { list-style: none; padding: 0; margin: 6px 0; }

@@ -49,3 +49,21 @@ test("the home page links to Speak & Write and the offline shell caches its file
   for (const item of SW_SPEAKING.filter((x) => x.image)) assert.ok(readFileSync(new URL(`../codex/${item.image}`, import.meta.url)).length > 1000, item.image);
   assert.ok(bank.groups.length > 0);
 });
+
+test("trade-English Speak & Write: 8 writing and 4 speaking items, grouped in the list, no exam wording", () => {
+  const writing = SW_WRITING.filter((item) => item.group === "trade");
+  const speaking = SW_SPEAKING.filter((item) => item.group === "trade");
+  assert.equal(writing.length, 8);
+  assert.equal(speaking.length, 4);
+  assert.equal(writing.filter((item) => item.kind === "email").length, 7);
+  assert.equal(writing.filter((item) => item.kind === "essay").length, 1);
+  assert.deepEqual(speaking.map((item) => item.kind).sort(), ["info", "opinion", "respond", "solution"]);
+  assert.ok(speaking.find((item) => item.kind === "info").table.rows.length >= 3);
+  for (const item of [...writing, ...speaking]) assert.ok(/^(tw|to|ts)-/.test(item.id), item.id);
+  assert.ok(!/(^|[^A-Za-z])(TOEIC|ETS|IELTS)([^A-Za-z]|$)|Part [1-7]/.test(JSON.stringify([...writing, ...speaking])));
+  const list = swListHtml({});
+  assert.ok(list.includes("Trade English 貿易英文"));
+  assert.equal(list.split("Trade English 貿易英文").length - 1, 2, "one heading under writing and one under speaking");
+  assert.ok(swItemHtml("tw-rfq", {}).includes('id="sw-text"'));
+  assert.ok(swItemHtml("ts-vessel-timetable", {}).includes("<table>"));
+});
