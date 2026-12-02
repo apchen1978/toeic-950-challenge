@@ -13,10 +13,11 @@ export const CREDENTIALS = [
   ["TOEIC Gold Certificate (2019, score 955)", "多益金牌證書（2019，955 分）"],
   ["Building with AI (AI-native)", "AI 原生建置經驗"]
 ];
-// 工作經歷：只列 Paul 於 2026-12-02 親口給的職務，不寫公司名與年份（沒有依據就不加）。
+// 工作經歷：只列 Paul 親口給的職務，不寫公司名與年份（沒有依據就不加）。2026-12-03：拿掉「銀行國外部」（Paul 之後寫履歷不會放，避免矛盾），新增國際業務總監與行銷總監。
 export const EXPERIENCE = [
+  ["International sales director", "國際業務總監"],
+  ["Marketing director", "行銷總監"],
   ["Finance and accounting supervisor", "財務會計主管"],
-  ["Bank, international department", "銀行國外部"],
   ["Executive assistant to a business owner", "企業主特助"]
 ];
 export const CREDENTIALS_NOTE = {
