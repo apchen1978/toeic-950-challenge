@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { POSITIONING, MODULES, ABOUT, CREDENTIALS, CONTACT, LINKS, AXES } from "../codex/js/portfolio.js";
+import { POSITIONING, MODULES, ABOUT, CREDENTIALS, EXPERIENCE, CONTACT, LINKS, AXES } from "../codex/js/portfolio.js";
 import { portfolioHtml } from "../codex/js/portfolio-view.js";
 import { SW_WRITING, SW_SPEAKING } from "../codex/js/speak-write.js";
 import { LESSONS } from "../codex/js/listening-lessons.js";
@@ -45,17 +45,20 @@ test("the page presents Trade, English and AI side by side", () => {
   assert.ok(html.includes("Trade × English × AI") && html.includes("standing next to the trade part"));
 });
 
-test("personal details stay empty until Paul fills them in, and the page never invents credentials", () => {
-  assert.equal(ABOUT.en + ABOUT.zh, "");
-  assert.deepEqual(CREDENTIALS, []);
-  assert.equal(CONTACT.href, "");
+test("personal details are filled in from facts Paul already published, and the page never invents credentials", () => {
+  assert.ok(en.test(ABOUT.en) && zh.test(ABOUT.zh));
+  assert.equal(CREDENTIALS.length, 4);
+  for (const [a, b] of [...CREDENTIALS, ...EXPERIENCE]) assert.ok(en.test(a) && zh.test(b) && !zh.test(a), a);
+  assert.ok(CREDENTIALS.some(([, b]) => b.includes("多益金牌證書")), "the gold certificate Paul asked for");
+  assert.deepEqual(EXPERIENCE.map(([, b]) => b), ["財務會計主管", "銀行國外部", "企業主特助"]);
+  assert.ok(CONTACT.href.startsWith("https://paulstradecraft.com/"));
+  assert.ok(LINKS.length === 1 && LINKS[0].href.startsWith("https://"));
   const html = portfolioHtml();
-  assert.ok(!html.includes("About 關於 Paul") && !html.includes("Credentials 資歷") && !html.includes("Contact 聯絡"), "empty sections are hidden");
-  assert.ok(html.includes("Learning map") && MODULES.every((m) => html.includes(m.title)));
-  assert.deepEqual(LINKS, []);
-  assert.ok(!html.includes("Links 連結"), "empty links are hidden");
+  for (const needle of ["About 關於 Paul", "Credentials 資歷", "Experience 工作經歷", "Contact 聯絡", "Links 連結"]) assert.ok(html.includes(needle), needle);
+  assert.ok(html.includes("registered trademark of ETS") && html.includes("not affiliated with or endorsed by ETS"), "trademark note sits with the credential");
+  assert.ok(/(TOEIC|多益)/.test(JSON.stringify(CREDENTIALS)) && !/(TOEIC|多益)/.test(ABOUT.en + ABOUT.zh), "the exam name appears only in the credentials, not in the intro");
+  assert.ok(MODULES.every((m) => html.includes(m.title)));
   assert.ok(!/teach|tutor|hire|rates?|price/i.test(html.replace(/Sample session/g, "")), "the page does not sound like a teaching service");
-  assert.ok(!/TOEIC|多益|\bETS\b/.test(html), "no exam brand on the teaching page");
 });
 
 test("the home page links to the teaching page and the offline shell caches it", () => {
