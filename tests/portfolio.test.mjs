@@ -50,7 +50,8 @@ test("personal details are filled in from facts Paul already published, and the 
   assert.equal(CREDENTIALS.length, 4);
   for (const [a, b] of [...CREDENTIALS, ...EXPERIENCE]) assert.ok(en.test(a) && zh.test(b) && !zh.test(a), a);
   assert.ok(CREDENTIALS.some(([, b]) => b.includes("多益金牌證書")), "the gold certificate Paul asked for");
-  assert.deepEqual(EXPERIENCE.map(([, b]) => b), ["財務會計主管", "銀行國外部", "企業主特助"]);
+  assert.deepEqual(EXPERIENCE.map(([, b]) => b), ["國際業務總監", "行銷總監", "財務會計主管", "企業主特助"]);
+  assert.ok(!JSON.stringify(EXPERIENCE).includes("銀行"), "the bank role was removed at Paul's request");
   assert.ok(CONTACT.href.startsWith("https://paulstradecraft.com/"));
   assert.ok(LINKS.length === 1 && LINKS[0].href.startsWith("https://"));
   const html = portfolioHtml();
