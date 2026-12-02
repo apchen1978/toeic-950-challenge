@@ -1,11 +1,30 @@
 // 關於這個作品（Well Said · Biz English）：它是「貿易 × 英文 × AI」主軸裡的英文這一塊，給所有想學英文的人一起學。
 // 內容：定位、三個主軸、學習方式、學習地圖（8 個單元，各有一堂示範課）。中英對照。
-// ABOUT、CREDENTIALS、CONTACT、LINKS 先留空：Paul 自己填寫後才會顯示（不會有編造的經歷或連結）。
+// ABOUT、CREDENTIALS、CONTACT、LINKS：Paul 於 2026-12-02 同意公開，內容只取自他在主站 One-Pager 已公開的事實；不得再加沒有依據的經歷。
 
-export const ABOUT = { en: "", zh: "" };
-export const CREDENTIALS = [];
-export const CONTACT = { label: "", href: "" };
-export const LINKS = [];   // 例如 { label: "Paul's Tradecraft", href: "https://…" }，填了才會顯示
+export const ABOUT = {
+  en: "I am Paul. I spent 15 years in international sales, including mainland China channels and team management, and I come from an accounting background. Well Said is the English part of a larger project that puts Trade, English and AI side by side. I build the practice material with AI; the direction and the taste are mine.",
+  zh: "我是 Paul。我做了 15 年國際業務，包括中國大陸通路與團隊管理，背景是會計。Well Said 是一個更大計畫裡的英文這一塊，和貿易、AI 並列。練習內容由我與 AI 一起做，方向與品味由我決定。"
+};
+// 每一項 [英文, 中文]。取自主站 One-Pager 已公開的內容；多益金牌證書由 Paul 於 2026-12-02 指示可列。
+export const CREDENTIALS = [
+  ["15 years in international sales, including mainland China channels and team management", "15 年國際業務經驗（含中國大陸通路與團隊管理）"],
+  ["Accounting background, NCCU", "政大會計背景"],
+  ["TOEIC Gold Certificate (2019, score 955)", "多益金牌證書（2019，955 分）"],
+  ["Building with AI (AI-native)", "AI 原生建置經驗"]
+];
+// 工作經歷：只列 Paul 於 2026-12-02 親口給的職務，不寫公司名與年份（沒有依據就不加）。
+export const EXPERIENCE = [
+  ["Finance and accounting supervisor", "財務會計主管"],
+  ["Bank, international department", "銀行國外部"],
+  ["Executive assistant to a business owner", "企業主特助"]
+];
+export const CREDENTIALS_NOTE = {
+  en: "TOEIC is a registered trademark of ETS. This site is not affiliated with or endorsed by ETS.",
+  zh: "TOEIC 為 ETS 的註冊商標。本站與 ETS 無關，也未經其認可。"
+};
+export const CONTACT = { label: "Contact Paul 聯絡 Paul · paulstradecraft.com", href: "https://paulstradecraft.com/#contact" };
+export const LINKS = [{ label: "Paul's Tradecraft · paulstradecraft.com", href: "https://paulstradecraft.com/" }];
 
 export const AXES = [
   { en: "Trade", zh: "貿易", noteEn: "Real trade and business situations are the raw material for everything here.", noteZh: "真實的貿易與商務情境，是這裡所有內容的素材。" },

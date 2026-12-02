@@ -1,5 +1,5 @@
 // 「關於這個作品」畫面（資料在 portfolio.js）。純 HTML 產生，不碰 DOM，方便測試。
-import { ABOUT, CREDENTIALS, CONTACT, LINKS, AXES, POSITIONING, MODULES } from "./portfolio.js";
+import { ABOUT, CREDENTIALS, CREDENTIALS_NOTE, EXPERIENCE, CONTACT, LINKS, AXES, POSITIONING, MODULES } from "./portfolio.js";
 
 const esc = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -93,8 +93,9 @@ function moduleHtml(module, index) {
 
 export function portfolioHtml() {
   const about = ABOUT.en || ABOUT.zh ? `<section class="card"><h2>About 關於 Paul</h2><p>${esc(ABOUT.en)}</p><p class="zh-line" lang="zh-Hant">${esc(ABOUT.zh)}</p></section>` : "";
-  const credentials = CREDENTIALS.length ? `<section class="card"><h2>Credentials 資歷</h2><ul>${CREDENTIALS.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></section>` : "";
+  const credentials = CREDENTIALS.length ? `<section class="card"><h2>Credentials 資歷</h2><ul>${CREDENTIALS.map(([en, zh]) => `<li>${esc(en)}<br><span class="zh-line" lang="zh-Hant">${esc(zh)}</span></li>`).join("")}</ul><p class="muted">${esc(CREDENTIALS_NOTE.en)}<br><span lang="zh-Hant">${esc(CREDENTIALS_NOTE.zh)}</span></p></section>` : "";
   const contact = CONTACT.href ? `<section class="card"><h2>Contact 聯絡</h2><p><a href="${esc(CONTACT.href)}" target="_blank" rel="noopener">${esc(CONTACT.label || CONTACT.href)}</a></p></section>` : "";
+  const experience = EXPERIENCE.length ? `<section class="card"><h2>Experience 工作經歷</h2><ul>${EXPERIENCE.map(([en, zh]) => `<li>${esc(en)}<br><span class="zh-line" lang="zh-Hant">${esc(zh)}</span></li>`).join("")}</ul></section>` : "";
   const axes = AXES.map((a) => {
     const meta = AXIS_META[a.en] || AXIS_META.Trade;
     const badge = meta.badge ? `<span class="port-axis-badge">${esc(meta.badge)}</span>` : "";
@@ -152,7 +153,7 @@ export function portfolioHtml() {
       <h2>How we learn 學習方式</h2>
       <ul class="port-pillars-grid">${pillars}</ul>
     </section>
-    ${about}${credentials}
+    ${about}${credentials}${experience}
     <section class="card port-map-card">
       <figure class="port-banner">
         <img src="images/portfolio-map-banner.jpg" alt="Overhead study desk with brass compass, sealed cream envelope, teal fountain pen, audio dials, and eucalyptus leaves" loading="lazy" decoding="async">
